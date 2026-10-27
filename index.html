@@ -222,8 +222,10 @@ const LABS=[
 "<b>Part A — Sending requests with curl (basic home page):</b>",
 "Open a terminal and send a normal GET request to the target: <code>curl -v -X GET 192.X.Y.3</code>. This just asks the server for the home page.",
 "Send a HEAD request the same way, replacing GET with HEAD: <code>curl -v -X HEAD 192.X.Y.3</code>. HEAD gets only the headers, not the page content.",
-"<b>Hands-On 1 (try yourself):</b> send an OPTIONS request, a POST request, and a PUT request the same way, and note what each one returns and whether it's allowed.",
-"After trying it yourself, check the answer: OPTIONS shows which methods are allowed; POST and PUT may be blocked or allowed depending on server config.",
+"<b>Hands-On 1 — solved:</b>",
+"Send an OPTIONS request: <code>curl -v -X OPTIONS 192.X.Y.3</code>. The response's Allow header lists which methods the server accepts on the home page.",
+"Send a POST request: <code>curl -v -X POST 192.X.Y.3</code>. On this target, POST is not accepted on the home page.",
+"Send a PUT request: <code>curl -v -X PUT 192.X.Y.3</code>. PUT is also not accepted directly on the home page — it only works on paths where Webdav is enabled, like /uploads (see Part C below).",
 "<b>Part B — Finding hidden folders:</b>",
 "Run <code>dirb http://192.X.Y.3</code> to scan the site for hidden directories. The tool reported folders like css, img, js, mail, uploads and vendor.",
 "<b>Part C — Attacking the uploads folder with curl:</b>",
@@ -241,7 +243,12 @@ const LABS=[
 "In Repeater, try sending the request with different methods one at a time: GET, HEAD, OPTIONS, and POST — and note the response for each (POST was not allowed in this case).",
 "Try logging in with the wrong credentials via a POST request to login.php — you'll get a 200 OK response (login failed, but page loaded).",
 "Try logging in with the correct credentials — you should get a 302 Found redirect to index.php, meaning login succeeded.",
-"<b>Hands-On 2 (try yourself):</b> using Burp, upload a file called hello.txt containing 'Hello World' with PUT, confirm it exists in /uploads, view its content with GET, then delete it with DELETE and confirm it's gone."
+"<b>Hands-On 2 — solved:</b>",
+"In Burp Repeater, change the request method to PUT, set the path to /uploads/hello.txt, and set the request body to 'Hello World', then send it. The server returns a success response and the file is uploaded.",
+"Check the /uploads directory listing — hello.txt now appears in it, confirming the upload worked.",
+"Send a GET request to /uploads/hello.txt in Repeater to view its content. The response body shows 'Hello World'.",
+"Change the method to DELETE and send the request to /uploads/hello.txt. The server confirms the file was deleted.",
+"Check the /uploads directory listing again — hello.txt is no longer there, confirming the deletion worked."
 ]},
 {id:"lab3",name:"Lab 3 — Auth & Access Control",title:"Lab 3: Authentication Vulnerabilities & Broken Access Control",note:"This lab has four hands-on parts: a password brute-force attack, a username-enumeration attack, and two access-control bypass exercises.",steps:[
 "<b>Part A — Brute-forcing a password (bWAPP):</b>",

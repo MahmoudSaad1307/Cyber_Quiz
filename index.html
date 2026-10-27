@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyber Security Labs 1-4 — Quiz & Hands-On Guide</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --text:#1a1d23; --sub:#5b6270; --border:#e3e5ea;
+  --accent:#2f6fed; --accent-ink:#0b3fa0; --good:#15803d; --good-bg:#e8f7ee;
+  --bad:#c0362c; --bad-bg:#fdeceb; --chip:#eef1f6;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171c; --card:#1d2027; --text:#eef0f3; --sub:#9aa1ae; --border:#2c3038;
+    --accent:#5b8cff; --accent-ink:#bcd0ff; --good:#4ade80; --good-bg:#12331f;
+    --bad:#f87171; --bad-bg:#3a1a18; --chip:#262a33;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171c; --card:#1d2027; --text:#eef0f3; --sub:#9aa1ae; --border:#2c3038;
+  --accent:#5b8cff; --accent-ink:#bcd0ff; --good:#4ade80; --good-bg:#12331f;
+  --bad:#f87171; --bad-bg:#3a1a18; --chip:#262a33;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+.wrap{max-width:760px;margin:0 auto;padding:1.25rem 1rem 4rem}
+h1{font-size:1.4rem;margin:.2rem 0 .1rem}
+.sub{color:var(--sub);font-size:.9rem;margin-bottom:1rem}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;background:var(--bg);padding:.6rem 0;border-bottom:1px solid var(--border)}
+.tab{flex:1;padding:.55rem .6rem;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.92rem;cursor:pointer;text-align:center}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.view{display:none;padding-top:1rem}
+.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;margin-bottom:.9rem}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;font-size:.78rem;color:var(--sub);margin-bottom:.3rem}
+.qtext{font-size:1.02rem;font-weight:600;margin-bottom:.7rem}
+.opt{display:block;width:100%;text-align:left;padding:.6rem .7rem;margin-bottom:.45rem;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.92rem;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.opt[disabled]{cursor:default}
+.explain{display:none;margin-top:.5rem;font-size:.85rem;color:var(--sub);border-top:1px dashed var(--border);padding-top:.5rem}
+.explain.show{display:block}
+.scorebar{position:sticky;top:48px;z-index:4;background:var(--bg);padding:.4rem 0 .6rem;font-size:.85rem;color:var(--sub);border-bottom:1px solid var(--border);margin-bottom:.3rem}
+#score-num{color:var(--accent-ink);font-weight:600}
+.pill{display:inline-block;background:var(--chip);color:var(--sub);font-size:.72rem;padding:.15rem .5rem;border-radius:999px;margin-right:.3rem}
+.lab-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
+.lchip{padding:.4rem .7rem;border-radius:999px;border:1px solid var(--border);background:var(--card);font-size:.85rem;cursor:pointer;color:var(--text)}
+.lchip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.labsec{display:none}
+.labsec.active{display:block}
+h2.ltitle{font-size:1.1rem;margin:.2rem 0 .8rem}
+.step{display:flex;gap:.6rem;padding:.65rem 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.stepnum{flex:0 0 24px;height:24px;border-radius:50%;background:var(--chip);color:var(--accent-ink);font-size:.78rem;font-weight:600;display:flex;align-items:center;justify-content:center}
+.steptxt{font-size:.92rem;line-height:1.45}
+.steptxt b{color:var(--text)}
+code{background:var(--chip);padding:.1rem .35rem;border-radius:6px;font-size:.85em}
+.exbox{background:var(--chip);border-left:3px solid var(--accent);padding:.6rem .7rem;border-radius:0 8px 8px 0;margin:.5rem 0 1rem;font-size:.85rem}
+.restart{display:block;width:100%;padding:.6rem;margin-top:.5rem;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Cyber Security — Labs 1 to 4</h1>
+<div class="sub">50-question quiz covering all four labs, plus every hands-on exercise explained step by step in simple language.</div>
+
+<div class="tabs">
+  <button class="tab active" data-view="quiz">Quiz (50)</button>
+  <button class="tab" data-view="hands">Hands-on guide</button>
+</div>
+
+<div id="quiz" class="view active">
+  <div class="scorebar">Score: <span id="score-num">0</span> / <span id="score-total">50</span> answered correctly &middot; <span id="answered-num">0</span>/50 answered</div>
+  <div id="quiz-list"></div>
+  <button class="restart" id="restart-btn">Reset quiz</button>
+</div>
+
+<div id="hands" class="view">
+  <div class="lab-nav" id="lab-nav"></div>
+  <div id="lab-content"></div>
+</div>
+
+</div>
+
+<script>
+const Q = [
+["Lab1","What does the CIA triad stand for?",["Confidentiality, Integrity, Availability","Control, Identity, Access","Confidentiality, Isolation, Authentication","Cyber, Information, Access"],0,"CIA = Confidentiality, Integrity, Availability — the three core goals of security."],
+["Lab1","Which OWASP Top 10 (2021) category is ranked A01?",["Injection","Broken Access Control","Security Misconfiguration","Cryptographic Failures"],1,"In the 2021 list, Broken Access Control moved to the #1 spot."],
+["Lab1","What does the client do in a web application's client-server model?",["Stores the database","Displays pages and sends requests to the server","Executes business logic","Hosts the server-side code"],1,"The client (browser) shows the UI, takes input, and sends requests to the server."],
+["Lab1","Which part of an HTTP request line tells the server what action to perform?",["The Host header","The HTTP method (e.g. GET, POST)","The User-Agent","The Cookie"],1,"The method (GET, POST, PUT, DELETE...) says what action is being requested."],
+["Lab1","Which HTTP method is safe and idempotent, meaning it shouldn't change server state?",["GET","POST","PUT","DELETE"],0,"GET only retrieves data and should have no side effects."],
+["Lab1","What does an HTTP status code of 404 mean?",["Server error","Resource not found","Unauthorized","Request successful"],1,"404 Not Found means the server couldn't find the requested resource."],
+["Lab1","What does a 401 status code indicate?",["The request succeeded","The resource moved permanently","Authentication is required","The server is down"],2,"401 Unauthorized means the client must authenticate to access the resource."],
+["Lab1","Which header tells the server which website (virtual host) the browser wants?",["User-Agent","Host","Accept","Cookie"],1,"The Host header lets one server IP serve multiple websites by name."],
+["Lab1","What is the main purpose of HTTPS compared to plain HTTP?",["Faster page loading","Encrypts data in transit using SSL/TLS","Removes the need for a server","Compresses images automatically"],1,"HTTPS layers SSL/TLS over HTTP to encrypt and protect the communication."],
+["Lab1","Which vulnerability involves attackers injecting malicious SQL through user input?",["XSS","SQL Injection","CSRF","SSRF"],1,"SQL Injection manipulates input to run unintended SQL commands against the database."],
+["Lab1","CSRF attacks work by tricking a user into:",["Revealing their password directly","Unknowingly performing actions using their active session","Installing malware","Changing their DNS settings"],1,"CSRF abuses an authenticated session to perform actions the user didn't intend."],
+["Lab1","Which Cache-Control directive means the response must never be stored anywhere?",["public","private","no-cache","no-store"],3,"no-store forbids caching the response anywhere, protecting sensitive data."],
+["Lab1","What does a web application pentest involve that basic security testing does not?",["Only automated scanning","Actively attempting to exploit found vulnerabilities","Writing documentation only","Avoiding all manual testing"],1,"Pentesting goes further than identifying flaws — it tries to actually exploit them in a controlled way."],
+
+["Lab2","What is HTTP method tampering?",["Encrypting HTTP traffic","Manipulating the HTTP method to trick the app into unintended behavior","Compressing HTTP headers","Blocking HTTP traffic with a firewall"],1,"It's changing the request method (e.g. GET to DELETE) to make the app do something it shouldn't."],
+["Lab2","Which command-line tool was used to send raw HTTP requests like GET, PUT, and DELETE?",["Wireshark","dirb","curl","Burp Repeater"],2,"curl is a lightweight CLI tool for crafting and sending HTTP requests directly."],
+["Lab2","What is dirb used for?",["Capturing network packets","Finding hidden directories and files on a web server","Encrypting traffic","Editing HTTP headers"],1,"dirb brute-forces common directory/file names to discover hidden paths."],
+["Lab2","In the lab, which module enabled on the Apache server allowed file upload via the PUT method?",["mod_php","Webdav","mod_rewrite","CGI"],1,"The Webdav module let files be uploaded directly with an HTTP PUT request."],
+["Lab2","What tool captures raw network packets to show exactly what happens before it reaches the server?",["Wireshark","Burp Suite","dirb","curl"],0,"Wireshark is a packet analyzer that shows low-level network/TCP/HTTP traffic."],
+["Lab2","In the TCP 3-way handshake, what is the correct order of flags?",["ACK, SYN, SYN-ACK","SYN, SYN-ACK, ACK","SYN-ACK, SYN, ACK","ACK, ACK, SYN"],1,"Client sends SYN, server replies SYN-ACK, client confirms with ACK."],
+["Lab2","What does a web proxy like Burp Suite primarily let a tester do?",["Only view encrypted traffic without modifying it","Intercept, analyze, and modify requests/responses between client and server","Replace the web server","Automatically fix vulnerabilities"],1,"A web proxy sits in the middle (Man-in-the-Middle) so the tester can inspect and edit traffic."],
+["Lab2","What's the key difference between a web proxy and a web proxy server?",["They are the same thing","A web proxy runs client-side for testing (e.g. Burp); a proxy server filters/optimizes internet traffic (e.g. Cloudflare)","A web proxy only works with HTTPS","A proxy server is used only by attackers"],1,"Web proxies like Burp run on the tester's machine; proxy servers sit on the network and route/filter traffic."],
+["Lab2","Which Burp Suite module is used to manually resend and tweak a captured request?",["Intruder","Repeater","Decoder","Sequencer"],1,"Repeater lets you send the same request repeatedly while editing it manually."],
+["Lab2","In Burp Suite's Community Edition, what limitation does the Intruder module have compared to Professional?",["It cannot be used at all","It's a lite version with performance throttling","It only works on HTTPS","It requires a paid license to open"],1,"Community Edition includes a throttled, lite Intruder; Professional removes the throttling."],
+["Lab2","When testing the uploads directory, what did sending an OPTIONS request reveal?",["The file's contents","Which HTTP methods are allowed on that resource","The server's IP address","The admin password"],1,"OPTIONS returns the communication options (allowed methods) for a resource."],
+["Lab2","After uploading a backdoor PHP file via PUT, how was it accessed to run commands?",["By emailing the file to the admin","By visiting its URL with a cmd parameter, e.g. ?cmd=whoami","By using FTP","By restarting the server"],1,"Visiting the uploaded shell's URL with a cmd parameter executed shell commands."],
+["Lab2","Which HTTP method was used in the hands-on to delete the uploaded file from the server?",["GET","POST","DELETE","PATCH"],2,"The DELETE method removed the uploaded file from the uploads directory."],
+["Lab2","To intercept browser traffic through Burp Suite, what browser extension is used to route traffic to the proxy?",["Wireshark extension","FoxyProxy","AdBlock","NoScript"],1,"FoxyProxy lets the browser quickly switch to sending traffic through the Burp proxy."],
+
+["Lab3","What does 'something you know' refer to in authentication?",["A fingerprint","A password or security question answer","A mobile phone token","A security badge"],1,"Knowledge factors include passwords and answers to security questions."],
+["Lab3","Which of these is NOT one of the three main authentication factor types?",["Something you know","Something you have","Something you are","Something you own permanently"],3,"The three factors are: know, have, and are (or do) — not 'own permanently'."],
+["Lab3","Why is a verbose login error message (e.g. 'invalid username' vs 'invalid password') a vulnerability?",["It slows down the server","It lets attackers figure out which usernames are valid (enumeration)","It uses more bandwidth","It is not a vulnerability"],1,"Different messages for bad username vs bad password let an attacker enumerate valid accounts."],
+["Lab3","What is the recommended fix for verbose authentication error messages?",["Show more detail to help users","Use identical, generic error messages regardless of which part was wrong","Remove the login page entirely","Log the user in automatically"],1,"A single generic message prevents attackers from distinguishing valid from invalid usernames."],
+["Lab3","In the Burp Intruder brute-force lab, which attack type was selected for testing a single parameter?",["Cluster bomb","Sniper","Pitchfork","Battering ram"],1,"Sniper tests payloads against one position at a time, ideal for brute-forcing one field."],
+["Lab3","What does Session Management do, as distinct from Authentication?",["Confirms who the user is","Tracks which HTTP requests belong to which already-identified user","Encrypts the database","Blocks malicious IP addresses"],1,"Authentication verifies identity; session management tracks the user's ongoing requests afterward."],
+["Lab3","What is Access Control responsible for?",["Verifying a user's password","Deciding whether a user is allowed to perform a specific action","Encrypting cookies","Logging server uptime"],1,"Access control determines if an already-authenticated user may do a given action."],
+["Lab3","What is the difference between Vertical and Horizontal access control?",["They mean the same thing","Vertical restricts access between privilege levels; Horizontal restricts access between users of the same level","Vertical only applies to admins","Horizontal only applies to APIs"],1,"Vertical = different privilege levels (user vs admin); Horizontal = same-level users accessing each other's data."],
+["Lab3","What is Horizontal Privilege Escalation?",["Gaining admin rights from a normal account","Accessing another user's data at the same privilege level","Logging out another user","Changing your own password"],1,"It's when an attacker accesses resources belonging to a different user of equal privilege."],
+["Lab3","What is Vertical Privilege Escalation?",["Accessing a same-level user's data","Gaining access to higher-privileged functionality you shouldn't have","Resetting your own session","Blocking another user"],1,"It's gaining access to functionality meant for a higher privilege level, like an admin panel."],
+["Lab3","In the 'User role controlled by request parameter' lab, how was admin access gained?",["By guessing the admin password","By changing a response cookie value from Admin=false to Admin=true","By SQL injection","By brute-forcing usernames"],1,"The server trusted a client-side cookie; changing it to true unlocked the admin panel."],
+["Lab3","In the 'User Role can be Modified in User Profile' lab, what value was added to the JSON request body to escalate privilege?",["\"isAdmin\":true","\"roleid\":2","\"access\":full","\"level\":admin"],1,"Adding \"roleid\":2 into the email-update request body changed the account's role."],
+["Lab3","Which security practice helps prevent Broken Access Control?",["Trusting client-side role values","Deny access by default and always verify access control on the server side","Disabling HTTPS","Allowing public access to all endpoints by default"],1,"Access checks must happen server-side, and access should be denied unless explicitly allowed."],
+
+["Lab4","What causes most Cross-Site Scripting (XSS) vulnerabilities?",["Weak passwords","Lack of input sanitization/validation","Slow servers","Using HTTPS"],1,"XSS happens when user input isn't properly validated or sanitized before being used in a page."],
+["Lab4","Which type of XSS occurs when input is immediately reflected back in the response without being stored?",["Stored XSS","Reflected XSS","DOM-based XSS","Server-side XSS"],1,"Reflected XSS reflects the attacker's payload straight back in the response, often via a crafted link."],
+["Lab4","Which type of XSS saves the malicious script in the database so it affects every visitor who views the page later?",["Reflected XSS","Stored XSS","DOM-based XSS","Blind XSS only"],1,"Stored (persistent) XSS is saved on the server and executes for anyone who later loads that content."],
+["Lab4","DOM-based XSS vulnerabilities happen because of a flaw in:",["The database","The way client-side JavaScript handles and outputs data in the page's DOM","The network firewall","The HTTP server configuration"],1,"DOM-based XSS arises purely client-side, when JS passes unsanitized input to something that executes it in the DOM."],
+["Lab4","What does XSS typically allow an attacker to steal directly from the victim's browser?",["The server's source code","Session cookies","The database schema","The server's IP address"],1,"XSS can run JavaScript like document.cookie to steal a victim's session cookie."],
+["Lab4","In the reflected XSS lab, where was the payload tested?",["In the URL path only","In the FirstName and LastName input fields","In the HTTP headers","In a cookie"],1,"The script payload was entered into the FirstName/LastName fields and reflected back."],
+["Lab4","In the stored XSS (blog) lab, what confirmed the script had been stored and not just reflected?",["The page redirected to another site","The injected script's output reappeared on a later page load / when viewing all entries","The server crashed","Nothing happened"],1,"Because the payload executed again later (e.g. on 'show all'), it proved the script was saved, not just echoed once."],
+["Lab4","What does the DOM (Document Object Model) represent?",["The server's file system","A tree-like structure representing the elements of a web page","The database schema","The network topology"],1,"The DOM models the page as a hierarchical tree of elements, attributes, and text."],
+["Lab4","Why is encoding user-controllable output recommended to prevent XSS?",["It speeds up page loading","It ensures injected code is displayed as text instead of being executed","It compresses the page","It hides the content from search engines"],1,"Encoding turns special characters into safe text so they render instead of executing as code."],
+["Lab4","What does Content Security Policy (CSP) help do?",["Encrypt the database","Detect and mitigate XSS by restricting what scripts/resources can run","Speed up DNS lookups","Replace authentication"],1,"CSP restricts which scripts and sources a browser will execute/load, reducing XSS impact."],
+["Lab4","Which is a correct way to filter input to help prevent XSS, per the lab?",["Accept any input and sanitize later only","Only accept input matching what is expected (e.g. an age field only accepts numbers)","Allow all HTML tags by default","Disable all form validation"],1,"Filtering input on arrival to match the expected format reduces the chance of malicious payloads getting through."],
+["Lab4","For the impact of XSS vulnerabilities, which CIA properties can be affected?",["Only Confidentiality","Only Availability","Confidentiality, Integrity, and Availability, depending on the attack","None of the CIA triad"],2,"Depending on the payload and goal, XSS can impact confidentiality, integrity, and/or availability."],
+["Lab4","Why shouldn't developers write their own custom encoding library to prevent XSS?",["It's too fast","Custom encoding is more likely to have flaws than a well-tested, established library","It's not allowed by law","Browsers block custom encoding"],1,"Established, well-reviewed libraries are far less likely to have the subtle bugs custom code often has."]
+];
+
+function renderQuiz(){
+  const list=document.getElementById('quiz-list');
+  list.innerHTML='';
+  Q.forEach((item,i)=>{
+    const [lab,qtext,opts,ans,explain]=item;
+    const card=document.createElement('div');
+    card.className='card';
+    card.innerHTML=`<div class="qhead"><span><span class="pill">${lab}</span>Question ${i+1} of ${Q.length}</span></div>
+      <div class="qtext">${qtext}</div>
+      <div class="opts"></div>
+      <div class="explain" id="exp-${i}">${explain}</div>`;
+    const optsDiv=card.querySelector('.opts');
+    opts.forEach((opt,oi)=>{
+      const b=document.createElement('button');
+      b.className='opt';
+      b.textContent=opt;
+      b.onclick=()=>answer(i,oi,ans,optsDiv);
+      optsDiv.appendChild(b);
+    });
+    list.appendChild(card);
+  });
+}
+
+let state={};
+function answer(qi,oi,correctIdx,optsDiv){
+  if(state[qi]!==undefined) return;
+  state[qi]=oi;
+  const btns=optsDiv.querySelectorAll('.opt');
+  btns.forEach((b,i)=>{
+    b.disabled=true;
+    if(i===correctIdx) b.classList.add('correct');
+    else if(i===oi) b.classList.add('wrong');
+  });
+  document.getElementById('exp-'+qi).classList.add('show');
+  updateScore();
+}
+function updateScore(){
+  const answered=Object.keys(state).length;
+  let correct=0;
+  Object.keys(state).forEach(k=>{ if(state[k]===Q[k][3]) correct++; });
+  document.getElementById('score-num').textContent=correct;
+  document.getElementById('answered-num').textContent=answered;
+}
+document.getElementById('restart-btn').onclick=()=>{
+  state={};
+  renderQuiz();
+  updateScore();
+};
+renderQuiz();
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.view).classList.add('active');
+  };
+});
+
+const LABS=[
+{id:"lab1",name:"Lab 1 — Intro & HTTP",title:"Lab 1: Introduction to Web App Security & HTTP",note:"Lab 1 is mostly theory (no hands-on exercises) — it covers how the web, HTTP, and HTTPS work, so you understand the basics before the practical labs.",steps:[
+"Lab 1 has no hands-on steps. It explains background ideas you will use in the other labs: the CIA triad, types of hackers, OWASP Top 10, how client-server apps work, and the parts of an HTTP request and response.",
+"Key idea to remember: every HTTP request has a method (GET, POST...), a URL, headers, and sometimes a body. Every response has a status code (like 200 or 404), headers, and a body.",
+"Key idea to remember: HTTPS just means HTTP running over an encrypted connection (SSL/TLS), so data can't be read or changed in transit."
+]},
+{id:"lab2",name:"Lab 2 — Proxies & Methods",title:"Lab 2: Web Proxies & HTTP Method Enumeration",note:"This lab has several small hands-on parts. Each one is listed below in plain steps.",steps:[
+"<b>Part A — Sending requests with curl (basic home page):</b>",
+"Open a terminal and send a normal GET request to the target: <code>curl -v -X GET 192.X.Y.3</code>. This just asks the server for the home page.",
+"Send a HEAD request the same way, replacing GET with HEAD: <code>curl -v -X HEAD 192.X.Y.3</code>. HEAD gets only the headers, not the page content.",
+"<b>Hands-On 1 (try yourself):</b> send an OPTIONS request, a POST request, and a PUT request the same way, and note what each one returns and whether it's allowed.",
+"After trying it yourself, check the answer: OPTIONS shows which methods are allowed; POST and PUT may be blocked or allowed depending on server config.",
+"<b>Part B — Finding hidden folders:</b>",
+"Run <code>dirb http://192.X.Y.3</code> to scan the site for hidden directories. The tool reported folders like css, img, js, mail, uploads and vendor.",
+"<b>Part C — Attacking the uploads folder with curl:</b>",
+"Check what's currently inside the /uploads directory by browsing to it.",
+"Send an OPTIONS request to /uploads to see which methods are allowed there: <code>curl -v -X OPTIONS 192.X.Y.3/uploads/</code>.",
+"Because the server has the Webdav module enabled, files can be uploaded using PUT. Upload a backdoor script: <code>curl http://192.X.Y.3/uploads/ --upload-file simple-backdoor.php</code>.",
+"Confirm the file is now in /uploads by checking the folder again.",
+"Visit the uploaded file's URL with a command added, e.g. <code>.../uploads/simple-backdoor.php?cmd=whoami</code>, to run a command on the server.",
+"Clean up by deleting the file with DELETE: <code>curl -v -X DELETE 192.X.Y.3/uploads/simple-backdoor.php</code>.",
+"Check the folder one more time to confirm the file is gone.",
+"<b>Part D — Using Burp Suite as a proxy:</b>",
+"Set the FoxyProxy browser extension to route traffic through Burp Suite.",
+"Start Burp, then reload the target page in the browser. The request gets intercepted by Burp.",
+"Right-click the intercepted request and send it to the Repeater tab, so you can resend/edit it manually.",
+"In Repeater, try sending the request with different methods one at a time: GET, HEAD, OPTIONS, and POST — and note the response for each (POST was not allowed in this case).",
+"Try logging in with the wrong credentials via a POST request to login.php — you'll get a 200 OK response (login failed, but page loaded).",
+"Try logging in with the correct credentials — you should get a 302 Found redirect to index.php, meaning login succeeded.",
+"<b>Hands-On 2 (try yourself):</b> using Burp, upload a file called hello.txt containing 'Hello World' with PUT, confirm it exists in /uploads, view its content with GET, then delete it with DELETE and confirm it's gone."
+]},
+{id:"lab3",name:"Lab 3 — Auth & Access Control",title:"Lab 3: Authentication Vulnerabilities & Broken Access Control",note:"This lab has four hands-on parts: a password brute-force attack, a username-enumeration attack, and two access-control bypass exercises.",steps:[
+"<b>Part A — Brute-forcing a password (bWAPP):</b>",
+"Go to the login page, enter the username 'bee' with a wrong password, and submit.",
+"Send that failed login request to Burp Intruder.",
+"In the Positions tab, clear the existing positions, set the attack type to Sniper, then mark only the password field as the position to test.",
+"On the Payloads tab, choose Brute Forcer as the payload type (so Burp tries many password combinations automatically).",
+"Set up a Grep Match rule to flag responses containing the text that appears on a failed login, so you can easily spot the one response that's different.",
+"Start the attack, then check the results: sort by response length and look for the one response that doesn't match the 'invalid credentials' pattern — that's the correct password.",
+"<b>Part B — Hands-On 1: Username enumeration via different error messages:</b>",
+"Submit a wrong username and password on the login page while Burp is capturing traffic, then send that POST /login request to Intruder.",
+"In Positions, clear everything, then mark only the username value as the payload position.",
+"On Payloads, paste in a list of candidate usernames, then start the attack.",
+"Compare the response lengths: most say 'Invalid username', but one says 'Incorrect password' instead — that different response reveals a valid username.",
+"Go back to Positions, keep that valid username fixed, and this time mark the password field as the position instead.",
+"Paste in a list of candidate passwords and start the attack again.",
+"Look at the Status column: one request gets a 302 response (success) while the rest get 200 (failure) — that payload is the correct password.",
+"Log in with the username and password you found to finish the lab.",
+"<b>Part C — Live Lab: changing your role through a cookie:</b>",
+"Try to browse to /admin directly — access is denied.",
+"Go to the login page with Burp's intercept turned on, including intercepting the response.",
+"Log in normally and forward the request through Burp.",
+"Look at the login response: it sets a cookie like Admin=false. Change that value to Admin=true before letting the response continue.",
+"Reload the admin panel — you should now have access. Use it to delete the target user (carlos).",
+"<b>Part D — Hands-On 2: changing your role through the profile form:</b>",
+"Log in with the given account and open your account/profile page.",
+"Use the 'update email' feature to change your email address, and notice the response includes your current role ID.",
+"Send that email-update request to Burp Repeater.",
+"Edit the JSON body to add \"roleid\":2, then resend the request.",
+"Check the response — your roleid should now show as 2, meaning you escalated your own privilege.",
+"Browse to /admin and delete the target user (carlos) to complete the lab."
+]},
+{id:"lab4",name:"Lab 4 — XSS",title:"Lab 4: Cross-Site Scripting (XSS)",note:"This lab walks through two hands-on XSS exercises: Reflected XSS and Stored XSS.",steps:[
+"<b>Part A — Reflected XSS (GET-based form):</b>",
+"Type any text into the FirstName and LastName fields, submit, and look at how the values appear in the page URL.",
+"Now enter a script payload instead of normal text in those fields, for example: <code>&lt;script&gt;alert(document.cookie)&lt;/script&gt;</code> or <code>&lt;script&gt;alert(\"XSS\")&lt;/script&gt;</code>.",
+"Click the submit/Go button and watch what happens — if the page is vulnerable, a popup box will appear, proving your script ran in the browser.",
+"<b>Part B — Stored XSS (Blog):</b>",
+"Add a normal blog entry first (make sure the 'Add' option is selected) and submit it — confirm your entry now appears in the list.",
+"Add a new entry, but this time use a script payload as the content, such as: <code>&lt;script&gt;alert(\"XSS\");document.write(document.cookie)&lt;/script&gt;</code>.",
+"Submit it and check the output — you'll see both your earlier normal entry and the result of the new script running (for example, the page's cookie being written out).",
+"Select the 'show all' option and submit again — notice the script executes again, which proves it was saved on the server (stored), not just shown once.",
+"If you select both 'Add' and 'Delete' together and submit, notice the output still appears but the entries aren't actually deleted — showing a logic quirk in how the form handles combined actions.",
+"<b>Why this matters:</b> in Reflected XSS the payload only runs once, right after you submit it. In Stored XSS, the payload is saved and will run again for every future visitor who views that page — making it more dangerous."
+]}
+];
+
+function renderLabs(){
+  const nav=document.getElementById('lab-nav');
+  const content=document.getElementById('lab-content');
+  nav.innerHTML='';
+  content.innerHTML='';
+  LABS.forEach((lab,i)=>{
+    const chip=document.createElement('button');
+    chip.className='lchip'+(i===0?' active':'');
+    chip.textContent=lab.name;
+    chip.onclick=()=>{
+      document.querySelectorAll('.lchip').forEach(c=>c.classList.remove('active'));
+      document.querySelectorAll('.labsec').forEach(s=>s.classList.remove('active'));
+      chip.classList.add('active');
+      document.getElementById('sec-'+lab.id).classList.add('active');
+    };
+    nav.appendChild(chip);
+
+    const sec=document.createElement('div');
+    sec.className='labsec'+(i===0?' active':'');
+    sec.id='sec-'+lab.id;
+    let html=`<h2 class="ltitle">${lab.title}</h2><div class="exbox">${lab.note}</div>`;
+    lab.steps.forEach((s,si)=>{
+      html+=`<div class="step"><div class="stepnum">${si+1}</div><div class="steptxt">${s}</div></div>`;
+    });
+    sec.innerHTML=html;
+    content.appendChild(sec);
+  });
+}
+renderLabs();
+</script>
+</body>
+</html>

